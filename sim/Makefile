@@ -1,0 +1,84 @@
+include env.mk
+
+REPO_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
+HOST_OS   := $(shell uname -s 2>/dev/null || echo Windows)
+
+# Detect whether make is executing directly on the Linux VM or on the Windows host
+IS_ON_VM  := $(shell if [ -d "/home/hrexz" ] && [ "$$(uname -s 2>/dev/null)" = "Linux" ]; then echo 1; else echo 0; fi)
+
+ifeq ($(IS_ON_VM),1)
+RUN_ON_VM = bash -lc
+else
+RUN_ON_VM = ssh -n -o BatchMode=yes $(VM_SSH_HOST)
+endif
+
+.PHONY: vm-sync check-lf vm-setup vm-check lint-core lint sim-core sim-top sim-all fetch-waves
+
+vm-sync:
+ifeq ($(IS_ON_VM),1)
+	@mkdir -p "$(VM_WORK_DIR)"
+	@if [ -f "$(VM_SHARE_DIR)/sim/Makefile" ] && [ "$(abspath $(REPO_ROOT))" != "$(VM_WORK_DIR)" ]; then \
+		rsync -a --exclude='.git' --exclude='.superpowers' --exclude='asic/**/runs' --exclude='work' "$(VM_SHARE_DIR)/" "$(VM_WORK_DIR)/"; \
+	fi
+else
+	@ssh -n -o BatchMode=yes $(VM_SSH_HOST) "mkdir -p '$(VM_WORK_DIR)'"
+	@tar -C "$(REPO_ROOT)" \
+		--exclude='./.git' \
+		--exclude='./.superpowers' \
+		--exclude='./.licenses' \
+		--exclude='./sim/waves' \
+		--exclude='./work' \
+		-cf - . | ssh -o BatchMode=yes $(VM_SSH_HOST) "tar -C '$(VM_WORK_DIR)' -xf -"
+endif
+
+check-lf: vm-sync
+	@$(RUN_ON_VM) "cd '$(VM_WORK_DIR)' && python3 -c \"import glob,sys; files=glob.glob('sim/*.sh')+glob.glob('asic/**/*.sh',recursive=True)+glob.glob('asic/**/*.tcl',recursive=True); bad=[f for f in files if b'\\r' in open(f,'rb').read()]; print(f'Checked {len(files)} scripts: {len(bad)} CRLF files'); sys.exit(1 if bad else 0)\""
+
+vm-setup: vm-sync
+	@$(RUN_ON_VM) "bash '$(VM_WORK_DIR)/sim/setup_vm.sh'"
+
+vm-check: check-lf
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'test -f \$$PDK_ROOT/sky130A/libs.tech/ngspice/sky130.lib.spice && echo ENV_OK'"
+
+lint-core: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc '\
+		set -euo pipefail && \
+		verilator --lint-only -Wall --top-module loopback_core_4bit \
+			rtl/bitslice_1bit.v rtl/piso_core_4bit.v rtl/sipo_core_4bit.v rtl/loopback_core_4bit.v && \
+		echo LINT_CORE_OK'"
+
+lint: lint-core
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc '\
+		set -euo pipefail && \
+		verilator --lint-only -Wall -GDATA_WIDTH=4 -GLSB_FIRST=1 --top-module converter_top \
+			rtl/piso_4bit.v rtl/sipo_4bit.v rtl/converter_top.v && \
+		verilator --lint-only -Wall -GDATA_WIDTH=4 -GLSB_FIRST=0 --top-module converter_top \
+			rtl/piso_4bit.v rtl/sipo_4bit.v rtl/converter_top.v && \
+		verilator --lint-only -Wall -GDATA_WIDTH=8 -GLSB_FIRST=1 --top-module converter_top \
+			rtl/piso_4bit.v rtl/sipo_4bit.v rtl/converter_top.v && \
+		echo LINT_ALL_OK'"
+
+sim-core: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc '\
+		set -euo pipefail && mkdir -p work && \
+		iverilog -g2012 -Wall -o work/tb_core_sv.vvp \
+			rtl/bitslice_1bit.v rtl/piso_core_4bit.v rtl/sipo_core_4bit.v rtl/loopback_core_4bit.v tb/sv/tb_core_sv.sv && \
+		vvp work/tb_core_sv.vvp'"
+
+sim-top: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc '\
+		set -euo pipefail && mkdir -p work && \
+		iverilog -g2012 -Wall -o work/tb_converter_sv.vvp \
+			rtl/piso_4bit.v rtl/sipo_4bit.v rtl/converter_top.v tb/common/converter_checker.sv tb/sv/tb_converter_sv.sv && \
+		vvp work/tb_converter_sv.vvp'"
+
+sim-all: sim-core sim-top
+
+fetch-waves:
+	@mkdir -p "$(REPO_ROOT)/sim/waves"
+ifeq ($(IS_ON_VM),1)
+	@cp -f "$(VM_WORK_DIR)"/*.vcd "$(REPO_ROOT)/sim/waves/" 2>/dev/null || cp -f "$(VM_WORK_DIR)"/work/*.vcd "$(REPO_ROOT)/sim/waves/"
+else
+	@scp -q "$(VM_SSH_HOST):$(VM_WORK_DIR)/work/*.vcd" "$(REPO_ROOT)/sim/waves/"
+endif
+	@ls -lh "$(REPO_ROOT)/sim/waves/"*.vcd

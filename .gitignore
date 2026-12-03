@@ -1,0 +1,13 @@
+# Simulation & build outputs
+*.vcd
+*.vvp
+*.out
+*.log
+*.raw
+sim/waves/
+work/
+asic/**/runs/
+.superpowers/
+.licenses/
+__pycache__/
+*.pyc
