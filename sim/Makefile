@@ -11,7 +11,8 @@ RUN_ON_VM = ssh -n -o BatchMode=yes $(VM_SSH_HOST)
 endif
 
 .PHONY: vm-sync check-lf vm-setup vm-check lint-core lint sim-core sim-top sim-all fetch-waves \
-        semi-core check-semi-core pex-semi-core sim-semi-spice semi-top check-semi-top fetch-semi
+        semi-core check-semi-core pex-semi-core sim-semi-spice semi-top check-semi-top fetch-semi \
+        fc-inv fc-leaf fc-bitslice fc-cores fetch-fc
 
 vm-sync:
 ifeq ($(IS_ON_VM),1)
@@ -112,4 +113,62 @@ ifeq ($(IS_ON_VM),1)
 else
 	@mkdir -p "$(REPO_ROOT)/asic/semi_custom/results"
 	@ssh -n -o BatchMode=yes $(VM_SSH_HOST) "tar -C '$(VM_WORK_DIR)/asic/semi_custom/results' -cf - ." | tar -C "$(REPO_ROOT)/asic/semi_custom/results" -xf -
+endif
+
+# ==============================================================================
+# Plan 3: Full-Custom SkyWater 130nm (Xschem + Magic DRC/PEX + Netgen + ngspice)
+# ==============================================================================
+fc-inv: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc '\
+		set -euo pipefail && \
+		bash asic/full_custom/scripts/verify_cell.sh cmos_inv && \
+		sed \"s/\\.subckt cmos_inv /.subckt cmos_inv_sch /\" asic/full_custom/spice/gen/cmos_inv.sch.spice > asic/full_custom/spice/gen/cmos_inv_pre_renamed.spice && \
+		mv -f asic/full_custom/spice/gen/cmos_inv_pre_renamed.spice asic/full_custom/spice/gen/cmos_inv.sch.spice && \
+		cd asic/full_custom/spice && rm -f ../results/cmos_inv_sim.log && \
+		ngspice -b tb_cmos_inv.spice -o ../results/cmos_inv_sim.log && \
+		grep -q \"CMOS_INV_PRE: PASS\" ../results/cmos_inv_sim.log && \
+		grep -q \"CMOS_INV_POST: PASS\" ../results/cmos_inv_sim.log && \
+		tail -n 20 ../results/cmos_inv_sim.log'"
+
+fc-leaf: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc '\
+		set -euo pipefail && \
+		bash asic/full_custom/scripts/verify_cell.sh cmos_mux2 && \
+		bash asic/full_custom/scripts/verify_cell.sh cmos_dffr && \
+		cd asic/full_custom/spice && \
+		rm -f ../results/cmos_mux2_sim.log ../results/cmos_dffr_sim.log && \
+		ngspice -b tb_cmos_mux2.spice -o ../results/cmos_mux2_sim.log && \
+		grep -q \"CMOS_MUX2_POST: PASS\" ../results/cmos_mux2_sim.log && \
+		ngspice -b tb_cmos_dffr.spice -o ../results/cmos_dffr_sim.log && \
+		grep -q \"CMOS_DFFR_POST: PASS\" ../results/cmos_dffr_sim.log && \
+		echo FC_LEAF_ALL_PASS'"
+
+fc-bitslice: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc '\
+		set -euo pipefail && \
+		bash asic/full_custom/scripts/verify_cell.sh bitslice_1bit && \
+		grep -q \"^ABUT2_DRC_ERRORS=0$$\" asic/full_custom/results/bitslice_1bit_drc.rpt && \
+		cd asic/full_custom/spice && rm -f ../results/bitslice_1bit_sim.log && \
+		ngspice -b tb_bitslice_1bit.spice -o ../results/bitslice_1bit_sim.log && \
+		grep -q \"BITSLICE_POST: PASS\" ../results/bitslice_1bit_sim.log && \
+		echo FC_BITSLICE_PASS'"
+
+fc-cores: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc '\
+		set -euo pipefail && \
+		bash asic/full_custom/scripts/verify_cell.sh piso_core_4bit asic/full_custom/magic/gen_cores_4bit.tcl && \
+		bash asic/full_custom/scripts/verify_cell.sh sipo_core_4bit asic/full_custom/magic/gen_cores_4bit.tcl && \
+		bash asic/full_custom/scripts/verify_cell.sh loopback_core_4bit asic/full_custom/magic/gen_cores_4bit.tcl && \
+		cd asic/full_custom/spice && rm -f ../results/fc_loopback_post_sim.log && \
+		ngspice -b tb_fc_loopback_post.spice -o ../results/fc_loopback_post_sim.log && \
+		grep -q \"FC_POST_SPICE: PASS\" ../results/fc_loopback_post_sim.log && \
+		tail -n 22 ../results/fc_loopback_post_sim.log'"
+
+fetch-fc:
+ifeq ($(IS_ON_VM),1)
+	@ls -lh "$(VM_WORK_DIR)/asic/full_custom/results" 2>/dev/null || true
+else
+	@mkdir -p "$(REPO_ROOT)/asic/full_custom/results" "$(REPO_ROOT)/asic/full_custom/lvs"
+	@ssh -n -o BatchMode=yes $(VM_SSH_HOST) "tar -C '$(VM_WORK_DIR)/asic/full_custom/results' -cf - ." | tar -C "$(REPO_ROOT)/asic/full_custom/results" -xf -
+	@ssh -n -o BatchMode=yes $(VM_SSH_HOST) "tar -C '$(VM_WORK_DIR)/asic/full_custom/lvs' -cf - ." | tar -C "$(REPO_ROOT)/asic/full_custom/lvs" -xf -
 endif
