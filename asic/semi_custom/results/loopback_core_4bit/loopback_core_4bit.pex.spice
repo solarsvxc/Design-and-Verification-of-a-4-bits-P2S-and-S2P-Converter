@@ -9696,9 +9696,7 @@ C3180 output9.A.t1 0 0.01446f
 .ends
 
 
-
 * Standardized 15-pin wrapper for post-layout simulation & PPA benchmarking
 .subckt loopback_core_4bit clk rst_n load_i shift_en_i p_data_i[3] p_data_i[2] p_data_i[1] p_data_i[0] s_data_o p_data_o[3] p_data_o[2] p_data_o[1] p_data_o[0] VPWR VGND
 Xext VPWR clk load_i p_data_i[0] p_data_i[1] p_data_i[2] p_data_i[3] p_data_o[0] p_data_o[1] p_data_o[2] p_data_o[3] rst_n s_data_o shift_en_i VGND loopback_core_4bit_extracted
 .ends
-

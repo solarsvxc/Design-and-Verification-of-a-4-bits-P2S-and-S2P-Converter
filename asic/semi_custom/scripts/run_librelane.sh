@@ -41,40 +41,32 @@ cp -f "$FINAL_DIR/pnl/$DESIGN.pnl.v" "$OUT_DIR/$DESIGN.pnl.v"
 cp -f "$FINAL_DIR/nl/$DESIGN.nl.v" "$OUT_DIR/$DESIGN.nl.v" 2>/dev/null || true
 cp -f "$FINAL_DIR/metrics.json" "$OUT_DIR/metrics.json"
 
-# Copy nominal SPEF if present
-SPEF_NOM=$(find "$FINAL_DIR/spef" -name "*.spef" 2>/dev/null | head -n 1 || true)
+SPEF_NOM=$(find "$FINAL_DIR/spef" -path "*nom*" -name "*.spef" 2>/dev/null | head -n 1 || true)
+if [ -z "$SPEF_NOM" ]; then
+  SPEF_NOM=$(find "$FINAL_DIR/spef" -name "*.spef" 2>/dev/null | sort | head -n 1 || true)
+fi
 if [ -n "$SPEF_NOM" ]; then
   cp -f "$SPEF_NOM" "$OUT_DIR/$DESIGN.spef"
 fi
 
-# Copy Netgen LVS report from run steps AND run standalone Netgen verification against powered netlist
-LVS_SPICE=$(find "$RUN_DIR" -name "$DESIGN.lef.spice" -o -name "$DESIGN.spice" 2>/dev/null | head -n 1 || true)
 if [ -f "$FINAL_DIR/spice/$DESIGN.spice" ]; then
   cp -f "$FINAL_DIR/spice/$DESIGN.spice" "$OUT_DIR/$DESIGN.lvs.spice"
-elif [ -n "$LVS_SPICE" ]; then
+else
+  LVS_SPICE=$(find "$RUN_DIR" -name "$DESIGN.lef.spice" -o -name "$DESIGN.spice" 2>/dev/null | sort | head -n 1)
   cp -f "$LVS_SPICE" "$OUT_DIR/$DESIGN.lvs.spice"
 fi
 
-if [ -f "$OUT_DIR/$DESIGN.lvs.spice" ]; then
-  SC_SPICE="${PDK_ROOT:-/foss/pdks}/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"
-  SETUP_TCL="${PDK_ROOT:-/foss/pdks}/sky130A/libs.tech/netgen/sky130A_setup.tcl"
-  VERILOG_LVS="$OUT_DIR/${DESIGN}_lvs_inc.v"
-  cp -f "$OUT_DIR/$DESIGN.pnl.v" "$VERILOG_LVS"
-  netgen -batch lvs \
-    "$OUT_DIR/$DESIGN.lvs.spice $DESIGN" \
-    "$OUT_DIR/$DESIGN.pnl.v $DESIGN" \
-    "$SETUP_TCL" \
-    "$OUT_DIR/netgen_lvs.rpt" \
-    -blackbox || true
-  # If Netgen needs standard-cell SPICE explicitly read before Verilog, copy LibreLane's own LVS report if clean
-  if ! grep -q "Circuits match uniquely" "$OUT_DIR/netgen_lvs.rpt" 2>/dev/null; then
-    LL_RPT=$(find "$RUN_DIR" -path "*netgen*lvs*" -name "*.rpt" -o -path "*netgen*lvs*" -name "*.log" 2>/dev/null | xargs grep -l "Circuits match uniquely" 2>/dev/null | head -n 1 || true)
-    if [ -n "$LL_RPT" ]; then
-      cp -f "$LL_RPT" "$OUT_DIR/netgen_lvs.rpt"
-    fi
-  fi
-  rm -f "$VERILOG_LVS"
-fi
+# Fail-closed standalone Netgen LVS verification against powered post-PnR Verilog netlist
+SETUP_TCL="${PDK_ROOT:-/foss/pdks}/sky130A/libs.tech/netgen/sky130A_setup.tcl"
+rm -f "$OUT_DIR/netgen_lvs.rpt"
+netgen -batch lvs \
+  "$OUT_DIR/$DESIGN.lvs.spice $DESIGN" \
+  "$OUT_DIR/$DESIGN.pnl.v $DESIGN" \
+  "$SETUP_TCL" \
+  "$OUT_DIR/netgen_lvs.rpt" \
+  -blackbox
+
+grep -q "Circuits match uniquely" "$OUT_DIR/netgen_lvs.rpt"
 
 echo "=== Saved Semi-Custom artifacts to $OUT_DIR ==="
 ls -lh "$OUT_DIR"
