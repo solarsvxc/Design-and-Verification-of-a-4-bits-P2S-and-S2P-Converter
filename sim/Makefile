@@ -133,6 +133,9 @@ fc-inv: vm-sync
 fc-leaf: vm-sync
 	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc '\
 		set -euo pipefail && \
+		bash asic/full_custom/scripts/verify_cell.sh cmos_inv && \
+		bash asic/full_custom/scripts/verify_cell.sh cmos_nand2 && \
+		bash asic/full_custom/scripts/verify_cell.sh cmos_tri_inv && \
 		bash asic/full_custom/scripts/verify_cell.sh cmos_mux2 && \
 		bash asic/full_custom/scripts/verify_cell.sh cmos_dffr && \
 		cd asic/full_custom/spice && \
