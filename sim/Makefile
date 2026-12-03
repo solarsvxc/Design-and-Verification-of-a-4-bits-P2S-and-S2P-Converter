@@ -1,10 +1,8 @@
 include env.mk
 
 REPO_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
-HOST_OS   := $(shell uname -s 2>/dev/null || echo Windows)
-
-# Detect whether make is executing directly on the Linux VM or on the Windows host
-IS_ON_VM  := $(shell if [ -d "/home/hrexz" ] && [ "$$(uname -s 2>/dev/null)" = "Linux" ]; then echo 1; else echo 0; fi)
+# Detect whether make is executing directly on the Linux VM or on a remote host
+IS_ON_VM  := $(shell if [ -f "/etc/os-release" ] && [ ! -d "/c/Windows" ]; then echo 1; else echo 0; fi)
 
 ifeq ($(IS_ON_VM),1)
 RUN_ON_VM = bash -lc
@@ -28,6 +26,9 @@ else
 		--exclude='./.licenses' \
 		--exclude='./sim/waves' \
 		--exclude='./work' \
+		--exclude='./asic/semi_custom/runs' \
+		--exclude='./asic/semi_custom/*/runs' \
+		--exclude='./asic/full_custom/runs' \
 		-cf - . | ssh -o BatchMode=yes $(VM_SSH_HOST) "tar -C '$(VM_WORK_DIR)' -xf -"
 endif
 
