@@ -10,7 +10,8 @@ else
 RUN_ON_VM = ssh -n -o BatchMode=yes $(VM_SSH_HOST)
 endif
 
-.PHONY: vm-sync check-lf vm-setup vm-check lint-core lint sim-core sim-top sim-all fetch-waves
+.PHONY: vm-sync check-lf vm-setup vm-check lint-core lint sim-core sim-top sim-all fetch-waves \
+        semi-core check-semi-core pex-semi-core sim-semi-spice semi-top check-semi-top fetch-semi
 
 vm-sync:
 ifeq ($(IS_ON_VM),1)
@@ -78,8 +79,37 @@ sim-all: sim-core sim-top
 fetch-waves:
 	@mkdir -p "$(REPO_ROOT)/sim/waves"
 ifeq ($(IS_ON_VM),1)
-	@cp -f "$(VM_WORK_DIR)"/*.vcd "$(REPO_ROOT)/sim/waves/" 2>/dev/null || cp -f "$(VM_WORK_DIR)"/work/*.vcd "$(REPO_ROOT)/sim/waves/"
+	@cp -f "$(VM_WORK_DIR)"/work/*.vcd "$(REPO_ROOT)/sim/waves/"
 else
 	@scp -q "$(VM_SSH_HOST):$(VM_WORK_DIR)/work/*.vcd" "$(REPO_ROOT)/sim/waves/"
 endif
 	@ls -lh "$(REPO_ROOT)/sim/waves/"*.vcd
+
+# ==============================================================================
+# Plan 2: Semi-Custom SkyWater 130nm (LibreLane + Magic PEX + Netgen + ngspice)
+# ==============================================================================
+semi-core: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'bash asic/semi_custom/scripts/run_librelane.sh loopback_core_4bit'"
+
+check-semi-core: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'python3 asic/semi_custom/scripts/check_signoff.py asic/semi_custom/results/loopback_core_4bit/metrics.json loopback_core_4bit'"
+
+pex-semi-core: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'cd asic/semi_custom/results/loopback_core_4bit && magic -dnull -noconsole -rcfile \$$PDK_ROOT/sky130A/libs.tech/magic/sky130A.magicrc ../../scripts/extract_pex_magic.tcl'"
+
+sim-semi-spice: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'cd asic/semi_custom/spice && ngspice -b tb_semi_core_post.spice -o ../../semi_custom/results/loopback_core_4bit/semi_post_sim.log && grep -q \"SEMI_POST_SPICE: PASS\" ../results/loopback_core_4bit/semi_post_sim.log && tail -n 20 ../results/loopback_core_4bit/semi_post_sim.log'"
+
+semi-top: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'bash asic/semi_custom/scripts/run_librelane.sh converter_top'"
+
+check-semi-top: vm-sync
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'python3 asic/semi_custom/scripts/check_signoff.py asic/semi_custom/results/converter_top/metrics.json converter_top && grep -q \"Circuits match uniquely\" asic/semi_custom/results/converter_top/netgen_lvs.rpt && echo STANDALONE_NETGEN_LVS_OK'"
+
+fetch-semi:
+ifeq ($(IS_ON_VM),1)
+	@ls -lh "$(VM_WORK_DIR)/asic/semi_custom/results/loopback_core_4bit" 2>/dev/null || true
+else
+	@mkdir -p "$(REPO_ROOT)/asic/semi_custom/results"
+	@ssh -n -o BatchMode=yes $(VM_SSH_HOST) "tar -C '$(VM_WORK_DIR)/asic/semi_custom/results' -cf - ." | tar -C "$(REPO_ROOT)/asic/semi_custom/results" -xf -
+endif

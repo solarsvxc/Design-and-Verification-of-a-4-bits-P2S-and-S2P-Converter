@@ -1,0 +1,11 @@
+=== Semi-Custom Signoff Summary: loopback_core_4bit ===
+Magic DRC errors     : 0
+KLayout DRC errors   : 0
+Netgen LVS errors    : 0
+Antenna violations   : 0
+Worst Setup WNS (ns) : 0.0000
+Worst Hold  WNS (ns) : 0.0000
+StdCell Count        : 70
+StdCell Area (um^2)  : 610.59 (total inst: 1856.78)
+Core / Die Area(um^2): 1856.78 / 3600.00
+STA Power Total / Lk : 0.000163177857757546 / 1.3747556426579877e-09

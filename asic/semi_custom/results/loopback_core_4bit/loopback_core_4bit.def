@@ -1,0 +1,1095 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN loopback_core_4bit ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 60000 60000 ) ;
+ROW ROW_0 unithd 5520 10880 N DO 106 BY 1 STEP 460 0 ;
+ROW ROW_1 unithd 5520 13600 FS DO 106 BY 1 STEP 460 0 ;
+ROW ROW_2 unithd 5520 16320 N DO 106 BY 1 STEP 460 0 ;
+ROW ROW_3 unithd 5520 19040 FS DO 106 BY 1 STEP 460 0 ;
+ROW ROW_4 unithd 5520 21760 N DO 106 BY 1 STEP 460 0 ;
+ROW ROW_5 unithd 5520 24480 FS DO 106 BY 1 STEP 460 0 ;
+ROW ROW_6 unithd 5520 27200 N DO 106 BY 1 STEP 460 0 ;
+ROW ROW_7 unithd 5520 29920 FS DO 106 BY 1 STEP 460 0 ;
+ROW ROW_8 unithd 5520 32640 N DO 106 BY 1 STEP 460 0 ;
+ROW ROW_9 unithd 5520 35360 FS DO 106 BY 1 STEP 460 0 ;
+ROW ROW_10 unithd 5520 38080 N DO 106 BY 1 STEP 460 0 ;
+ROW ROW_11 unithd 5520 40800 FS DO 106 BY 1 STEP 460 0 ;
+ROW ROW_12 unithd 5520 43520 N DO 106 BY 1 STEP 460 0 ;
+ROW ROW_13 unithd 5520 46240 FS DO 106 BY 1 STEP 460 0 ;
+TRACKS X 230 DO 130 STEP 460 LAYER li1 ;
+TRACKS Y 170 DO 176 STEP 340 LAYER li1 ;
+TRACKS X 170 DO 176 STEP 340 LAYER met1 ;
+TRACKS Y 170 DO 176 STEP 340 LAYER met1 ;
+TRACKS X 230 DO 130 STEP 460 LAYER met2 ;
+TRACKS Y 230 DO 130 STEP 460 LAYER met2 ;
+TRACKS X 340 DO 88 STEP 680 LAYER met3 ;
+TRACKS Y 340 DO 88 STEP 680 LAYER met3 ;
+TRACKS X 460 DO 65 STEP 920 LAYER met4 ;
+TRACKS Y 460 DO 65 STEP 920 LAYER met4 ;
+TRACKS X 1700 DO 17 STEP 3400 LAYER met5 ;
+TRACKS Y 1700 DO 17 STEP 3400 LAYER met5 ;
+GCELLGRID X 0 DO 8 STEP 6900 ;
+GCELLGRID Y 0 DO 8 STEP 6900 ;
+VIAS 4 ;
+    - via2_3_1600_480_1_5_320_320 + VIARULE M1M2_PR + CUTSIZE 150 150  + LAYERS met1 via met2  + CUTSPACING 170 170  + ENCLOSURE 85 165 55 85  + ROWCOL 1 5  ;
+    - via3_4_1600_480_1_4_400_400 + VIARULE M2M3_PR + CUTSIZE 200 200  + LAYERS met2 via2 met3  + CUTSPACING 200 200  + ENCLOSURE 40 85 65 65  + ROWCOL 1 4  ;
+    - via4_5_1600_480_1_4_400_400 + VIARULE M3M4_PR + CUTSIZE 200 200  + LAYERS met3 via3 met4  + CUTSPACING 200 200  + ENCLOSURE 90 60 100 65  + ROWCOL 1 4  ;
+    - via5_6_1600_1600_1_1_1600_1600 + VIARULE M4M5_PR + CUTSIZE 800 800  + LAYERS met4 via4 met5  + CUTSPACING 800 800  + ENCLOSURE 400 190 310 400  ;
+END VIAS
+NONDEFAULTRULES 1 ;
+    - CTS_NDR_0
+      + LAYER li1 WIDTH 170 SPACING 580
+      + LAYER met1 WIDTH 140 SPACING 400
+      + LAYER met2 WIDTH 140 SPACING 640
+      + LAYER met3 WIDTH 300 SPACING 760
+      + LAYER met4 WIDTH 300 SPACING 1240
+      + LAYER met5 WIDTH 1600 SPACING 3600
+    ;
+END NONDEFAULTRULES
+COMPONENTS 231 ;
+    - FILLER_0_15 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 12420 10880 ) N ;
+    - FILLER_0_27 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 17940 10880 ) N ;
+    - FILLER_0_29 sky130_fd_sc_hd__fill_2 + SOURCE DIST + PLACED ( 18860 10880 ) N ;
+    - FILLER_0_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 10880 ) N ;
+    - FILLER_0_43 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 25300 10880 ) N ;
+    - FILLER_0_55 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 30820 10880 ) N ;
+    - FILLER_0_57 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 31740 10880 ) N ;
+    - FILLER_0_69 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 37260 10880 ) N ;
+    - FILLER_0_81 sky130_fd_sc_hd__decap_3 + SOURCE DIST + PLACED ( 42780 10880 ) N ;
+    - FILLER_0_85 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 44620 10880 ) N ;
+    - FILLER_0_97 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 50140 10880 ) N ;
+    - FILLER_10_11 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 10580 38080 ) N ;
+    - FILLER_10_21 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 15180 38080 ) N ;
+    - FILLER_10_27 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 17940 38080 ) N ;
+    - FILLER_10_38 sky130_fd_sc_hd__decap_3 + SOURCE DIST + PLACED ( 23000 38080 ) N ;
+    - FILLER_10_61 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 33580 38080 ) N ;
+    - FILLER_10_73 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 39100 38080 ) N ;
+    - FILLER_10_81 sky130_fd_sc_hd__decap_3 + SOURCE DIST + PLACED ( 42780 38080 ) N ;
+    - FILLER_10_85 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 44620 38080 ) N ;
+    - FILLER_10_97 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 50140 38080 ) N ;
+    - FILLER_11_101 sky130_fd_sc_hd__fill_2 + SOURCE DIST + PLACED ( 51980 40800 ) FS ;
+    - FILLER_11_27 sky130_fd_sc_hd__decap_4 + SOURCE DIST + PLACED ( 17940 40800 ) FS ;
+    - FILLER_11_3 sky130_fd_sc_hd__decap_4 + SOURCE DIST + PLACED ( 6900 40800 ) FS ;
+    - FILLER_11_31 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 19780 40800 ) FS ;
+    - FILLER_11_52 sky130_fd_sc_hd__decap_4 + SOURCE DIST + PLACED ( 29440 40800 ) FS ;
+    - FILLER_11_69 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 37260 40800 ) FS ;
+    - FILLER_11_81 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 42780 40800 ) FS ;
+    - FILLER_11_93 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 48300 40800 ) FS ;
+    - FILLER_12_15 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 12420 43520 ) N ;
+    - FILLER_12_27 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 17940 43520 ) N ;
+    - FILLER_12_29 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 18860 43520 ) N ;
+    - FILLER_12_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 43520 ) N ;
+    - FILLER_12_41 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 24380 43520 ) N ;
+    - FILLER_12_51 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 28980 43520 ) N ;
+    - FILLER_12_59 sky130_fd_sc_hd__fill_2 + SOURCE DIST + PLACED ( 32660 43520 ) N ;
+    - FILLER_12_69 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 37260 43520 ) N ;
+    - FILLER_12_81 sky130_fd_sc_hd__decap_3 + SOURCE DIST + PLACED ( 42780 43520 ) N ;
+    - FILLER_12_85 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 44620 43520 ) N ;
+    - FILLER_12_97 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 50140 43520 ) N ;
+    - FILLER_13_15 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 12420 46240 ) FS ;
+    - FILLER_13_27 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 17940 46240 ) FS ;
+    - FILLER_13_29 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 18860 46240 ) FS ;
+    - FILLER_13_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 46240 ) FS ;
+    - FILLER_13_41 sky130_fd_sc_hd__decap_4 + SOURCE DIST + PLACED ( 24380 46240 ) FS ;
+    - FILLER_13_49 sky130_fd_sc_hd__decap_3 + SOURCE DIST + PLACED ( 28060 46240 ) FS ;
+    - FILLER_13_57 sky130_fd_sc_hd__fill_2 + SOURCE DIST + PLACED ( 31740 46240 ) FS ;
+    - FILLER_13_63 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 34500 46240 ) FS ;
+    - FILLER_13_75 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 40020 46240 ) FS ;
+    - FILLER_13_83 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 43700 46240 ) FS ;
+    - FILLER_13_85 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 44620 46240 ) FS ;
+    - FILLER_13_97 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 50140 46240 ) FS ;
+    - FILLER_1_101 sky130_fd_sc_hd__fill_2 + SOURCE DIST + PLACED ( 51980 13600 ) FS ;
+    - FILLER_1_15 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 12420 13600 ) FS ;
+    - FILLER_1_27 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 17940 13600 ) FS ;
+    - FILLER_1_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 13600 ) FS ;
+    - FILLER_1_45 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 26220 13600 ) FS ;
+    - FILLER_1_53 sky130_fd_sc_hd__decap_3 + SOURCE DIST + PLACED ( 29900 13600 ) FS ;
+    - FILLER_1_57 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 31740 13600 ) FS ;
+    - FILLER_1_69 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 37260 13600 ) FS ;
+    - FILLER_1_81 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 42780 13600 ) FS ;
+    - FILLER_1_93 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 48300 13600 ) FS ;
+    - FILLER_2_15 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 12420 16320 ) N ;
+    - FILLER_2_27 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 17940 16320 ) N ;
+    - FILLER_2_29 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 18860 16320 ) N ;
+    - FILLER_2_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 16320 ) N ;
+    - FILLER_2_35 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 21620 16320 ) N ;
+    - FILLER_2_56 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 31280 16320 ) N ;
+    - FILLER_2_78 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 41400 16320 ) N ;
+    - FILLER_2_85 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 44620 16320 ) N ;
+    - FILLER_2_97 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 50140 16320 ) N ;
+    - FILLER_3_102 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 52440 19040 ) FS ;
+    - FILLER_3_15 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 12420 19040 ) FS ;
+    - FILLER_3_27 sky130_fd_sc_hd__decap_4 + SOURCE DIST + PLACED ( 17940 19040 ) FS ;
+    - FILLER_3_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 19040 ) FS ;
+    - FILLER_3_49 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 28060 19040 ) FS ;
+    - FILLER_3_55 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 30820 19040 ) FS ;
+    - FILLER_3_57 sky130_fd_sc_hd__decap_4 + SOURCE DIST + PLACED ( 31740 19040 ) FS ;
+    - FILLER_3_61 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 33580 19040 ) FS ;
+    - FILLER_3_71 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 38180 19040 ) FS ;
+    - FILLER_3_84 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 44160 19040 ) FS ;
+    - FILLER_3_96 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 49680 19040 ) FS ;
+    - FILLER_4_15 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 12420 21760 ) N ;
+    - FILLER_4_27 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 17940 21760 ) N ;
+    - FILLER_4_29 sky130_fd_sc_hd__decap_4 + SOURCE DIST + PLACED ( 18860 21760 ) N ;
+    - FILLER_4_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 21760 ) N ;
+    - FILLER_4_33 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 20700 21760 ) N ;
+    - FILLER_4_83 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 43700 21760 ) N ;
+    - FILLER_4_89 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 46460 21760 ) N ;
+    - FILLER_4_97 sky130_fd_sc_hd__fill_2 + SOURCE DIST + PLACED ( 50140 21760 ) N ;
+    - FILLER_5_15 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 12420 24480 ) FS ;
+    - FILLER_5_23 sky130_fd_sc_hd__fill_2 + SOURCE DIST + PLACED ( 16100 24480 ) FS ;
+    - FILLER_5_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 24480 ) FS ;
+    - FILLER_5_45 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 26220 24480 ) FS ;
+    - FILLER_5_53 sky130_fd_sc_hd__decap_3 + SOURCE DIST + PLACED ( 29900 24480 ) FS ;
+    - FILLER_5_57 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 31740 24480 ) FS ;
+    - FILLER_5_63 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 34500 24480 ) FS ;
+    - FILLER_5_84 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 44160 24480 ) FS ;
+    - FILLER_5_92 sky130_fd_sc_hd__decap_3 + SOURCE DIST + PLACED ( 47840 24480 ) FS ;
+    - FILLER_6_15 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 12420 27200 ) N ;
+    - FILLER_6_27 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 17940 27200 ) N ;
+    - FILLER_6_29 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 18860 27200 ) N ;
+    - FILLER_6_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 27200 ) N ;
+    - FILLER_6_41 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 24380 27200 ) N ;
+    - FILLER_6_53 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 29900 27200 ) N ;
+    - FILLER_6_79 sky130_fd_sc_hd__decap_4 + SOURCE DIST + PLACED ( 41860 27200 ) N ;
+    - FILLER_6_83 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 43700 27200 ) N ;
+    - FILLER_6_85 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 44620 27200 ) N ;
+    - FILLER_6_97 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 50140 27200 ) N ;
+    - FILLER_7_102 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 52440 29920 ) FS ;
+    - FILLER_7_15 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 12420 29920 ) FS ;
+    - FILLER_7_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 29920 ) FS ;
+    - FILLER_7_57 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 31740 29920 ) FS ;
+    - FILLER_7_63 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 34500 29920 ) FS ;
+    - FILLER_7_84 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 44160 29920 ) FS ;
+    - FILLER_7_96 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 49680 29920 ) FS ;
+    - FILLER_8_15 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 12420 32640 ) N ;
+    - FILLER_8_27 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 17940 32640 ) N ;
+    - FILLER_8_29 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 18860 32640 ) N ;
+    - FILLER_8_3 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 6900 32640 ) N ;
+    - FILLER_8_41 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 24380 32640 ) N ;
+    - FILLER_8_53 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 29900 32640 ) N ;
+    - FILLER_8_65 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 35420 32640 ) N ;
+    - FILLER_8_77 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 40940 32640 ) N ;
+    - FILLER_8_83 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 43700 32640 ) N ;
+    - FILLER_8_85 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 44620 32640 ) N ;
+    - FILLER_8_97 sky130_fd_sc_hd__decap_6 + SOURCE DIST + PLACED ( 50140 32640 ) N ;
+    - FILLER_9_102 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 52440 35360 ) FS ;
+    - FILLER_9_43 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 25300 35360 ) FS ;
+    - FILLER_9_55 sky130_fd_sc_hd__fill_1 + SOURCE DIST + PLACED ( 30820 35360 ) FS ;
+    - FILLER_9_57 sky130_fd_sc_hd__decap_4 + SOURCE DIST + PLACED ( 31740 35360 ) FS ;
+    - FILLER_9_70 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 37720 35360 ) FS ;
+    - FILLER_9_82 sky130_fd_sc_hd__decap_12 + SOURCE DIST + PLACED ( 43240 35360 ) FS ;
+    - FILLER_9_94 sky130_fd_sc_hd__decap_8 + SOURCE DIST + PLACED ( 48760 35360 ) FS ;
+    - PHY_EDGE_ROW_0_Left_14 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 10880 ) N ;
+    - PHY_EDGE_ROW_0_Right_0 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 10880 ) FN ;
+    - PHY_EDGE_ROW_10_Left_24 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 38080 ) N ;
+    - PHY_EDGE_ROW_10_Right_10 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 38080 ) FN ;
+    - PHY_EDGE_ROW_11_Left_25 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 40800 ) FS ;
+    - PHY_EDGE_ROW_11_Right_11 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 40800 ) S ;
+    - PHY_EDGE_ROW_12_Left_26 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 43520 ) N ;
+    - PHY_EDGE_ROW_12_Right_12 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 43520 ) FN ;
+    - PHY_EDGE_ROW_13_Left_27 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 46240 ) FS ;
+    - PHY_EDGE_ROW_13_Right_13 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 46240 ) S ;
+    - PHY_EDGE_ROW_1_Left_15 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 13600 ) FS ;
+    - PHY_EDGE_ROW_1_Right_1 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 13600 ) S ;
+    - PHY_EDGE_ROW_2_Left_16 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 16320 ) N ;
+    - PHY_EDGE_ROW_2_Right_2 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 16320 ) FN ;
+    - PHY_EDGE_ROW_3_Left_17 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 19040 ) FS ;
+    - PHY_EDGE_ROW_3_Right_3 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 19040 ) S ;
+    - PHY_EDGE_ROW_4_Left_18 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 21760 ) N ;
+    - PHY_EDGE_ROW_4_Right_4 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 21760 ) FN ;
+    - PHY_EDGE_ROW_5_Left_19 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 24480 ) FS ;
+    - PHY_EDGE_ROW_5_Right_5 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 24480 ) S ;
+    - PHY_EDGE_ROW_6_Left_20 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 27200 ) N ;
+    - PHY_EDGE_ROW_6_Right_6 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 27200 ) FN ;
+    - PHY_EDGE_ROW_7_Left_21 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 29920 ) FS ;
+    - PHY_EDGE_ROW_7_Right_7 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 29920 ) S ;
+    - PHY_EDGE_ROW_8_Left_22 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 32640 ) N ;
+    - PHY_EDGE_ROW_8_Right_8 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 32640 ) FN ;
+    - PHY_EDGE_ROW_9_Left_23 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 5520 35360 ) FS ;
+    - PHY_EDGE_ROW_9_Right_9 sky130_fd_sc_hd__decap_3 + SOURCE DIST + FIXED ( 52900 35360 ) S ;
+    - TAP_TAPCELL_ROW_0_28 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 18400 10880 ) N ;
+    - TAP_TAPCELL_ROW_0_29 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 31280 10880 ) N ;
+    - TAP_TAPCELL_ROW_0_30 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 44160 10880 ) N ;
+    - TAP_TAPCELL_ROW_10_44 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 18400 38080 ) N ;
+    - TAP_TAPCELL_ROW_10_45 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 44160 38080 ) N ;
+    - TAP_TAPCELL_ROW_11_46 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 31280 40800 ) FS ;
+    - TAP_TAPCELL_ROW_12_47 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 18400 43520 ) N ;
+    - TAP_TAPCELL_ROW_12_48 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 44160 43520 ) N ;
+    - TAP_TAPCELL_ROW_13_49 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 18400 46240 ) FS ;
+    - TAP_TAPCELL_ROW_13_50 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 31280 46240 ) FS ;
+    - TAP_TAPCELL_ROW_13_51 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 44160 46240 ) FS ;
+    - TAP_TAPCELL_ROW_1_31 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 31280 13600 ) FS ;
+    - TAP_TAPCELL_ROW_2_32 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 18400 16320 ) N ;
+    - TAP_TAPCELL_ROW_2_33 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 44160 16320 ) N ;
+    - TAP_TAPCELL_ROW_3_34 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 31280 19040 ) FS ;
+    - TAP_TAPCELL_ROW_4_35 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 18400 21760 ) N ;
+    - TAP_TAPCELL_ROW_4_36 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 44160 21760 ) N ;
+    - TAP_TAPCELL_ROW_5_37 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 31280 24480 ) FS ;
+    - TAP_TAPCELL_ROW_6_38 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 18400 27200 ) N ;
+    - TAP_TAPCELL_ROW_6_39 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 44160 27200 ) N ;
+    - TAP_TAPCELL_ROW_7_40 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 31280 29920 ) FS ;
+    - TAP_TAPCELL_ROW_8_41 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 18400 32640 ) N ;
+    - TAP_TAPCELL_ROW_8_42 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 44160 32640 ) N ;
+    - TAP_TAPCELL_ROW_9_43 sky130_fd_sc_hd__tapvpwrvgnd_1 + SOURCE DIST + FIXED ( 31280 35360 ) FS ;
+    - _12_ sky130_fd_sc_hd__mux2_4 + PLACED ( 25760 16320 ) FN ;
+    - _13_ sky130_fd_sc_hd__buf_6 + PLACED ( 23920 19040 ) S ;
+    - _14_ sky130_fd_sc_hd__mux2_4 + PLACED ( 38640 19040 ) S ;
+    - _15_ sky130_fd_sc_hd__buf_6 + PLACED ( 39560 21760 ) N ;
+    - _16_ sky130_fd_sc_hd__mux2_4 + PLACED ( 35880 16320 ) FN ;
+    - _17_ sky130_fd_sc_hd__buf_6 + PLACED ( 34040 19040 ) S ;
+    - _18_ sky130_fd_sc_hd__mux2_4 + PLACED ( 31740 40800 ) FS ;
+    - _19_ sky130_fd_sc_hd__buf_6 + PLACED ( 33580 35360 ) S ;
+    - _20_ sky130_fd_sc_hd__mux2_4 + PLACED ( 20700 13600 ) S ;
+    - _21_ sky130_fd_sc_hd__buf_6 + PLACED ( 19780 19040 ) S ;
+    - _22_ sky130_fd_sc_hd__mux2_4 + PLACED ( 20240 40800 ) FS ;
+    - _23_ sky130_fd_sc_hd__buf_6 + PLACED ( 24840 43520 ) N ;
+    - _24_ sky130_fd_sc_hd__mux2_4 + PLACED ( 12420 40800 ) FS ;
+    - _25_ sky130_fd_sc_hd__buf_6 + PLACED ( 18860 38080 ) N ;
+    - _26_ sky130_fd_sc_hd__and2_1 + PLACED ( 11040 38080 ) N ;
+    - _27_ sky130_fd_sc_hd__buf_2 + PLACED ( 13340 38080 ) N ;
+    - _28_ sky130_fd_sc_hd__dfrtp_1 + PLACED ( 6900 35360 ) S ;
+    - _29_ sky130_fd_sc_hd__dfrtp_1 + PLACED ( 16100 35360 ) FS ;
+    - _30_ sky130_fd_sc_hd__dfrtp_1 + PLACED ( 24380 38080 ) N ;
+    - _31_ sky130_fd_sc_hd__dfrtp_1 + PLACED ( 34960 29920 ) FS ;
+    - _32_ sky130_fd_sc_hd__dfrtp_1 + PLACED ( 34960 24480 ) FS ;
+    - _33_ sky130_fd_sc_hd__dfrtp_1 + PLACED ( 30360 21760 ) FN ;
+    - _34_ sky130_fd_sc_hd__dfrtp_1 + PLACED ( 21160 21760 ) FN ;
+    - _35_ sky130_fd_sc_hd__dfrtp_1 + PLACED ( 17020 24480 ) FS ;
+    - _36_ sky130_fd_sc_hd__buf_2 + PLACED ( 22080 16320 ) FN ;
+    - _37_ sky130_fd_sc_hd__buf_2 + PLACED ( 23920 16320 ) N ;
+    - _38_ sky130_fd_sc_hd__buf_2 + PLACED ( 34040 16320 ) N ;
+    - _39_ sky130_fd_sc_hd__buf_2 + PLACED ( 44620 21760 ) N ;
+    - clkbuf_0_clk sky130_fd_sc_hd__clkbuf_16 + SOURCE TIMING + PLACED ( 22080 29920 ) FS ;
+    - clkbuf_1_0__f_clk sky130_fd_sc_hd__clkbuf_16 + SOURCE TIMING + PLACED ( 12880 29920 ) S ;
+    - clkbuf_1_1__f_clk sky130_fd_sc_hd__clkbuf_16 + SOURCE TIMING + PLACED ( 32660 27200 ) N ;
+    - hold13 sky130_fd_sc_hd__dlygate4sd3_1 + SOURCE TIMING + PLACED ( 33580 43520 ) FN ;
+    - hold14 sky130_fd_sc_hd__dlygate4sd3_1 + SOURCE TIMING + PLACED ( 25760 40800 ) S ;
+    - hold15 sky130_fd_sc_hd__dlygate4sd3_1 + SOURCE TIMING + PLACED ( 8740 40800 ) FS ;
+    - input1 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 29440 46240 ) S ;
+    - input2 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 32660 46240 ) FS ;
+    - input3 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 26220 46240 ) FS ;
+    - input4 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 8740 38080 ) N ;
+    - input5 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 6900 38080 ) N ;
+    - input6 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 51060 21760 ) FN ;
+    - input7 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 21620 10880 ) N ;
+    - output10 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 35420 10880 ) N ;
+    - output11 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 49220 24480 ) FS ;
+    - output12 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 51060 24480 ) FS ;
+    - output8 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 19780 10880 ) FN ;
+    - output9 sky130_fd_sc_hd__buf_2 + SOURCE TIMING + PLACED ( 23460 10880 ) FN ;
+END COMPONENTS
+PINS 15 ;
+    - VGND + NET VGND + SPECIAL + DIRECTION INOUT + USE GROUND
+      + PORT
+        + LAYER met5 ( -24380 -800 ) ( 24380 800 )
+        + LAYER met5 ( -24380 -15800 ) ( 24380 -14200 )
+        + LAYER met4 ( 13120 -23540 ) ( 14720 15020 )
+        + LAYER met4 ( -1880 -23540 ) ( -280 15020 )
+        + LAYER met4 ( -16880 -23540 ) ( -15280 15020 )
+        + FIXED ( 29900 34180 ) N ;
+    - VPWR + NET VPWR + SPECIAL + DIRECTION INOUT + USE POWER
+      + PORT
+        + LAYER met5 ( -24380 -800 ) ( 24380 800 )
+        + LAYER met5 ( -24380 -15800 ) ( 24380 -14200 )
+        + LAYER met5 ( -24380 -30800 ) ( 24380 -29200 )
+        + LAYER met4 ( 9820 -35240 ) ( 11420 3320 )
+        + LAYER met4 ( -5180 -35240 ) ( -3580 3320 )
+        + LAYER met4 ( -20180 -35240 ) ( -18580 3320 )
+        + FIXED ( 29900 45880 ) N ;
+    - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -300 -300 ) ( 300 300 )
+        + PLACED ( 300 35700 ) N ;
+    - load_i + NET load_i + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -140 -140 ) ( 140 140 )
+        + PLACED ( 31510 59860 ) N ;
+    - p_data_i[0] + NET p_data_i[0] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -140 -140 ) ( 140 140 )
+        + PLACED ( 32430 59860 ) N ;
+    - p_data_i[1] + NET p_data_i[1] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -140 -140 ) ( 140 140 )
+        + PLACED ( 25990 59860 ) N ;
+    - p_data_i[2] + NET p_data_i[2] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -300 -300 ) ( 300 300 )
+        + PLACED ( 300 37060 ) N ;
+    - p_data_i[3] + NET p_data_i[3] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -300 -300 ) ( 300 300 )
+        + PLACED ( 300 38420 ) N ;
+    - p_data_o[0] + NET p_data_o[0] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -140 -140 ) ( 140 140 )
+        + PLACED ( 22310 140 ) N ;
+    - p_data_o[1] + NET p_data_o[1] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -140 -140 ) ( 140 140 )
+        + PLACED ( 23230 140 ) N ;
+    - p_data_o[2] + NET p_data_o[2] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -140 -140 ) ( 140 140 )
+        + PLACED ( 35190 140 ) N ;
+    - p_data_o[3] + NET p_data_o[3] + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -300 -300 ) ( 300 300 )
+        + PLACED ( 59700 23460 ) N ;
+    - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -300 -300 ) ( 300 300 )
+        + PLACED ( 59700 22100 ) N ;
+    - s_data_o + NET s_data_o + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -300 -300 ) ( 300 300 )
+        + PLACED ( 59700 24820 ) N ;
+    - shift_en_i + NET shift_en_i + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -140 -140 ) ( 140 140 )
+        + PLACED ( 21390 140 ) N ;
+END PINS
+SPECIALNETS 2 ;
+    - VGND ( PIN VGND ) ( * VNB ) ( * VGND ) + USE GROUND
+      + ROUTED met1 480 + SHAPE FOLLOWPIN ( 5520 48960 ) ( 54280 48960 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 43520 ) ( 54280 43520 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 38080 ) ( 54280 38080 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 32640 ) ( 54280 32640 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 27200 ) ( 54280 27200 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 21760 ) ( 54280 21760 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 16320 ) ( 54280 16320 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 10880 ) ( 54280 10880 )
+      NEW met5 1600 + SHAPE STRIPE ( 5520 34180 ) ( 54280 34180 )
+      NEW met5 1600 + SHAPE STRIPE ( 5520 19180 ) ( 54280 19180 )
+      NEW met4 1600 + SHAPE STRIPE ( 43820 10640 ) ( 43820 49200 )
+      NEW met4 1600 + SHAPE STRIPE ( 28820 10640 ) ( 28820 49200 )
+      NEW met4 1600 + SHAPE STRIPE ( 13820 10640 ) ( 13820 49200 )
+      NEW met4 0 + SHAPE STRIPE ( 43820 34180 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 43820 19180 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 28820 34180 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 28820 19180 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 13820 34180 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 13820 19180 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met3 330 + SHAPE DRCFILL ( 43030 48960 ) ( 44610 48960 )
+      NEW met3 0 + SHAPE STRIPE ( 43820 48960 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 43050 48960 ) ( 44590 48960 )
+      NEW met2 0 + SHAPE STRIPE ( 43820 48960 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 43820 48960 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 43030 43520 ) ( 44610 43520 )
+      NEW met3 0 + SHAPE STRIPE ( 43820 43520 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 43050 43520 ) ( 44590 43520 )
+      NEW met2 0 + SHAPE STRIPE ( 43820 43520 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 43820 43520 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 43030 38080 ) ( 44610 38080 )
+      NEW met3 0 + SHAPE STRIPE ( 43820 38080 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 43050 38080 ) ( 44590 38080 )
+      NEW met2 0 + SHAPE STRIPE ( 43820 38080 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 43820 38080 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 43030 32640 ) ( 44610 32640 )
+      NEW met3 0 + SHAPE STRIPE ( 43820 32640 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 43050 32640 ) ( 44590 32640 )
+      NEW met2 0 + SHAPE STRIPE ( 43820 32640 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 43820 32640 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 43030 27200 ) ( 44610 27200 )
+      NEW met3 0 + SHAPE STRIPE ( 43820 27200 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 43050 27200 ) ( 44590 27200 )
+      NEW met2 0 + SHAPE STRIPE ( 43820 27200 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 43820 27200 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 43030 21760 ) ( 44610 21760 )
+      NEW met3 0 + SHAPE STRIPE ( 43820 21760 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 43050 21760 ) ( 44590 21760 )
+      NEW met2 0 + SHAPE STRIPE ( 43820 21760 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 43820 21760 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 43030 16320 ) ( 44610 16320 )
+      NEW met3 0 + SHAPE STRIPE ( 43820 16320 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 43050 16320 ) ( 44590 16320 )
+      NEW met2 0 + SHAPE STRIPE ( 43820 16320 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 43820 16320 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 43030 10880 ) ( 44610 10880 )
+      NEW met3 0 + SHAPE STRIPE ( 43820 10880 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 43050 10880 ) ( 44590 10880 )
+      NEW met2 0 + SHAPE STRIPE ( 43820 10880 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 43820 10880 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 28030 48960 ) ( 29610 48960 )
+      NEW met3 0 + SHAPE STRIPE ( 28820 48960 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 28050 48960 ) ( 29590 48960 )
+      NEW met2 0 + SHAPE STRIPE ( 28820 48960 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 28820 48960 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 28030 43520 ) ( 29610 43520 )
+      NEW met3 0 + SHAPE STRIPE ( 28820 43520 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 28050 43520 ) ( 29590 43520 )
+      NEW met2 0 + SHAPE STRIPE ( 28820 43520 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 28820 43520 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 28030 38080 ) ( 29610 38080 )
+      NEW met3 0 + SHAPE STRIPE ( 28820 38080 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 28050 38080 ) ( 29590 38080 )
+      NEW met2 0 + SHAPE STRIPE ( 28820 38080 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 28820 38080 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 28030 32640 ) ( 29610 32640 )
+      NEW met3 0 + SHAPE STRIPE ( 28820 32640 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 28050 32640 ) ( 29590 32640 )
+      NEW met2 0 + SHAPE STRIPE ( 28820 32640 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 28820 32640 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 28030 27200 ) ( 29610 27200 )
+      NEW met3 0 + SHAPE STRIPE ( 28820 27200 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 28050 27200 ) ( 29590 27200 )
+      NEW met2 0 + SHAPE STRIPE ( 28820 27200 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 28820 27200 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 28030 21760 ) ( 29610 21760 )
+      NEW met3 0 + SHAPE STRIPE ( 28820 21760 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 28050 21760 ) ( 29590 21760 )
+      NEW met2 0 + SHAPE STRIPE ( 28820 21760 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 28820 21760 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 28030 16320 ) ( 29610 16320 )
+      NEW met3 0 + SHAPE STRIPE ( 28820 16320 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 28050 16320 ) ( 29590 16320 )
+      NEW met2 0 + SHAPE STRIPE ( 28820 16320 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 28820 16320 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 28030 10880 ) ( 29610 10880 )
+      NEW met3 0 + SHAPE STRIPE ( 28820 10880 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 28050 10880 ) ( 29590 10880 )
+      NEW met2 0 + SHAPE STRIPE ( 28820 10880 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 28820 10880 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 13030 48960 ) ( 14610 48960 )
+      NEW met3 0 + SHAPE STRIPE ( 13820 48960 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 13050 48960 ) ( 14590 48960 )
+      NEW met2 0 + SHAPE STRIPE ( 13820 48960 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 13820 48960 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 13030 43520 ) ( 14610 43520 )
+      NEW met3 0 + SHAPE STRIPE ( 13820 43520 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 13050 43520 ) ( 14590 43520 )
+      NEW met2 0 + SHAPE STRIPE ( 13820 43520 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 13820 43520 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 13030 38080 ) ( 14610 38080 )
+      NEW met3 0 + SHAPE STRIPE ( 13820 38080 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 13050 38080 ) ( 14590 38080 )
+      NEW met2 0 + SHAPE STRIPE ( 13820 38080 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 13820 38080 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 13030 32640 ) ( 14610 32640 )
+      NEW met3 0 + SHAPE STRIPE ( 13820 32640 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 13050 32640 ) ( 14590 32640 )
+      NEW met2 0 + SHAPE STRIPE ( 13820 32640 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 13820 32640 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 13030 27200 ) ( 14610 27200 )
+      NEW met3 0 + SHAPE STRIPE ( 13820 27200 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 13050 27200 ) ( 14590 27200 )
+      NEW met2 0 + SHAPE STRIPE ( 13820 27200 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 13820 27200 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 13030 21760 ) ( 14610 21760 )
+      NEW met3 0 + SHAPE STRIPE ( 13820 21760 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 13050 21760 ) ( 14590 21760 )
+      NEW met2 0 + SHAPE STRIPE ( 13820 21760 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 13820 21760 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 13030 16320 ) ( 14610 16320 )
+      NEW met3 0 + SHAPE STRIPE ( 13820 16320 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 13050 16320 ) ( 14590 16320 )
+      NEW met2 0 + SHAPE STRIPE ( 13820 16320 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 13820 16320 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 13030 10880 ) ( 14610 10880 )
+      NEW met3 0 + SHAPE STRIPE ( 13820 10880 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 13050 10880 ) ( 14590 10880 )
+      NEW met2 0 + SHAPE STRIPE ( 13820 10880 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 13820 10880 ) via2_3_1600_480_1_5_320_320 ;
+    - VPWR ( PIN VPWR ) ( * VPB ) ( * VPWR ) + USE POWER
+      + ROUTED met1 480 + SHAPE FOLLOWPIN ( 5520 46240 ) ( 54280 46240 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 40800 ) ( 54280 40800 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 35360 ) ( 54280 35360 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 29920 ) ( 54280 29920 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 24480 ) ( 54280 24480 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 19040 ) ( 54280 19040 )
+      NEW met1 480 + SHAPE FOLLOWPIN ( 5520 13600 ) ( 54280 13600 )
+      NEW met5 1600 + SHAPE STRIPE ( 5520 45880 ) ( 54280 45880 )
+      NEW met5 1600 + SHAPE STRIPE ( 5520 30880 ) ( 54280 30880 )
+      NEW met5 1600 + SHAPE STRIPE ( 5520 15880 ) ( 54280 15880 )
+      NEW met4 1600 + SHAPE STRIPE ( 40520 10640 ) ( 40520 49200 )
+      NEW met4 1600 + SHAPE STRIPE ( 25520 10640 ) ( 25520 49200 )
+      NEW met4 1600 + SHAPE STRIPE ( 10520 10640 ) ( 10520 49200 )
+      NEW met4 0 + SHAPE STRIPE ( 40520 45880 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 40520 30880 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 40520 15880 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 25520 45880 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 25520 30880 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 25520 15880 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 10520 45880 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 10520 30880 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met4 0 + SHAPE STRIPE ( 10520 15880 ) via5_6_1600_1600_1_1_1600_1600
+      NEW met3 330 + SHAPE DRCFILL ( 39730 46240 ) ( 41310 46240 )
+      NEW met3 0 + SHAPE STRIPE ( 40520 46240 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 39750 46240 ) ( 41290 46240 )
+      NEW met2 0 + SHAPE STRIPE ( 40520 46240 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 40520 46240 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 39730 40800 ) ( 41310 40800 )
+      NEW met3 0 + SHAPE STRIPE ( 40520 40800 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 39750 40800 ) ( 41290 40800 )
+      NEW met2 0 + SHAPE STRIPE ( 40520 40800 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 40520 40800 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 39730 35360 ) ( 41310 35360 )
+      NEW met3 0 + SHAPE STRIPE ( 40520 35360 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 39750 35360 ) ( 41290 35360 )
+      NEW met2 0 + SHAPE STRIPE ( 40520 35360 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 40520 35360 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 39730 29920 ) ( 41310 29920 )
+      NEW met3 0 + SHAPE STRIPE ( 40520 29920 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 39750 29920 ) ( 41290 29920 )
+      NEW met2 0 + SHAPE STRIPE ( 40520 29920 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 40520 29920 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 39730 24480 ) ( 41310 24480 )
+      NEW met3 0 + SHAPE STRIPE ( 40520 24480 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 39750 24480 ) ( 41290 24480 )
+      NEW met2 0 + SHAPE STRIPE ( 40520 24480 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 40520 24480 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 39730 19040 ) ( 41310 19040 )
+      NEW met3 0 + SHAPE STRIPE ( 40520 19040 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 39750 19040 ) ( 41290 19040 )
+      NEW met2 0 + SHAPE STRIPE ( 40520 19040 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 40520 19040 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 39730 13600 ) ( 41310 13600 )
+      NEW met3 0 + SHAPE STRIPE ( 40520 13600 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 39750 13600 ) ( 41290 13600 )
+      NEW met2 0 + SHAPE STRIPE ( 40520 13600 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 40520 13600 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 24730 46240 ) ( 26310 46240 )
+      NEW met3 0 + SHAPE STRIPE ( 25520 46240 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 24750 46240 ) ( 26290 46240 )
+      NEW met2 0 + SHAPE STRIPE ( 25520 46240 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 25520 46240 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 24730 40800 ) ( 26310 40800 )
+      NEW met3 0 + SHAPE STRIPE ( 25520 40800 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 24750 40800 ) ( 26290 40800 )
+      NEW met2 0 + SHAPE STRIPE ( 25520 40800 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 25520 40800 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 24730 35360 ) ( 26310 35360 )
+      NEW met3 0 + SHAPE STRIPE ( 25520 35360 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 24750 35360 ) ( 26290 35360 )
+      NEW met2 0 + SHAPE STRIPE ( 25520 35360 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 25520 35360 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 24730 29920 ) ( 26310 29920 )
+      NEW met3 0 + SHAPE STRIPE ( 25520 29920 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 24750 29920 ) ( 26290 29920 )
+      NEW met2 0 + SHAPE STRIPE ( 25520 29920 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 25520 29920 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 24730 24480 ) ( 26310 24480 )
+      NEW met3 0 + SHAPE STRIPE ( 25520 24480 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 24750 24480 ) ( 26290 24480 )
+      NEW met2 0 + SHAPE STRIPE ( 25520 24480 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 25520 24480 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 24730 19040 ) ( 26310 19040 )
+      NEW met3 0 + SHAPE STRIPE ( 25520 19040 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 24750 19040 ) ( 26290 19040 )
+      NEW met2 0 + SHAPE STRIPE ( 25520 19040 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 25520 19040 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 24730 13600 ) ( 26310 13600 )
+      NEW met3 0 + SHAPE STRIPE ( 25520 13600 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 24750 13600 ) ( 26290 13600 )
+      NEW met2 0 + SHAPE STRIPE ( 25520 13600 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 25520 13600 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 9730 46240 ) ( 11310 46240 )
+      NEW met3 0 + SHAPE STRIPE ( 10520 46240 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 9750 46240 ) ( 11290 46240 )
+      NEW met2 0 + SHAPE STRIPE ( 10520 46240 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 10520 46240 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 9730 40800 ) ( 11310 40800 )
+      NEW met3 0 + SHAPE STRIPE ( 10520 40800 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 9750 40800 ) ( 11290 40800 )
+      NEW met2 0 + SHAPE STRIPE ( 10520 40800 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 10520 40800 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 9730 35360 ) ( 11310 35360 )
+      NEW met3 0 + SHAPE STRIPE ( 10520 35360 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 9750 35360 ) ( 11290 35360 )
+      NEW met2 0 + SHAPE STRIPE ( 10520 35360 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 10520 35360 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 9730 29920 ) ( 11310 29920 )
+      NEW met3 0 + SHAPE STRIPE ( 10520 29920 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 9750 29920 ) ( 11290 29920 )
+      NEW met2 0 + SHAPE STRIPE ( 10520 29920 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 10520 29920 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 9730 24480 ) ( 11310 24480 )
+      NEW met3 0 + SHAPE STRIPE ( 10520 24480 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 9750 24480 ) ( 11290 24480 )
+      NEW met2 0 + SHAPE STRIPE ( 10520 24480 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 10520 24480 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 9730 19040 ) ( 11310 19040 )
+      NEW met3 0 + SHAPE STRIPE ( 10520 19040 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 9750 19040 ) ( 11290 19040 )
+      NEW met2 0 + SHAPE STRIPE ( 10520 19040 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 10520 19040 ) via2_3_1600_480_1_5_320_320
+      NEW met3 330 + SHAPE DRCFILL ( 9730 13600 ) ( 11310 13600 )
+      NEW met3 0 + SHAPE STRIPE ( 10520 13600 ) via4_5_1600_480_1_4_400_400
+      NEW met2 370 + SHAPE DRCFILL ( 9750 13600 ) ( 11290 13600 )
+      NEW met2 0 + SHAPE STRIPE ( 10520 13600 ) via3_4_1600_480_1_4_400_400
+      NEW met1 0 + SHAPE STRIPE ( 10520 13600 ) via2_3_1600_480_1_5_320_320 ;
+END SPECIALNETS
+NETS 54 ;
+    - _00_ ( _33_ D ) ( _17_ X ) + USE SIGNAL
+      + ROUTED met1 ( 35650 20910 ) ( 37950 * )
+      NEW met2 ( 37950 20910 ) ( * 22610 )
+      NEW li1 ( 35650 20910 ) L1M1_PR_MR
+      NEW met1 ( 37950 20910 ) M1M2_PR
+      NEW li1 ( 37950 22610 ) L1M1_PR_MR
+      NEW met1 ( 37950 22610 ) M1M2_PR ;
+    - _01_ ( _32_ D ) ( _15_ X ) + USE SIGNAL
+      + ROUTED met2 ( 41630 23290 ) ( * 25670 )
+      NEW met1 ( 36570 25670 ) ( 41630 * )
+      NEW li1 ( 41630 23290 ) L1M1_PR_MR
+      NEW met1 ( 41630 23290 ) M1M2_PR
+      NEW met1 ( 41630 25670 ) M1M2_PR
+      NEW li1 ( 36570 25670 ) L1M1_PR_MR ;
+    - _02_ ( _35_ D ) ( _21_ X ) + USE SIGNAL
+      + ROUTED met1 ( 18630 25670 ) ( 20930 * )
+      NEW met2 ( 20930 20910 ) ( * 25670 )
+      NEW li1 ( 18630 25670 ) L1M1_PR_MR
+      NEW met1 ( 20930 25670 ) M1M2_PR
+      NEW li1 ( 20930 20910 ) L1M1_PR_MR
+      NEW met1 ( 20930 20910 ) M1M2_PR ;
+    - _03_ ( _34_ D ) ( _13_ X ) + USE SIGNAL
+      + ROUTED met1 ( 25990 20230 ) ( 27830 * )
+      NEW met2 ( 27830 20230 ) ( * 23290 )
+      NEW met2 ( 27830 23290 ) ( 28290 * )
+      NEW met1 ( 28290 23290 ) ( 28750 * )
+      NEW li1 ( 25990 20230 ) L1M1_PR_MR
+      NEW met1 ( 27830 20230 ) M1M2_PR
+      NEW met1 ( 28290 23290 ) M1M2_PR
+      NEW li1 ( 28750 23290 ) L1M1_PR_MR ;
+    - _04_ ( _13_ A ) ( _12_ X ) + USE SIGNAL
+      + ROUTED met1 ( 25990 17850 ) ( 27370 * )
+      NEW met2 ( 27370 17850 ) ( * 20570 )
+      NEW li1 ( 25990 17850 ) L1M1_PR_MR
+      NEW met1 ( 27370 17850 ) M1M2_PR
+      NEW li1 ( 27370 20570 ) L1M1_PR_MR
+      NEW met1 ( 27370 20570 ) M1M2_PR ;
+    - _05_ ( _21_ A ) ( _20_ X ) + USE SIGNAL
+      + ROUTED met1 ( 20930 15470 ) ( 21390 * )
+      NEW met2 ( 21390 15470 ) ( * 20570 )
+      NEW met1 ( 21390 20570 ) ( 23230 * )
+      NEW li1 ( 20930 15470 ) L1M1_PR_MR
+      NEW met1 ( 21390 15470 ) M1M2_PR
+      NEW met1 ( 21390 20570 ) M1M2_PR
+      NEW li1 ( 23230 20570 ) L1M1_PR_MR ;
+    - _06_ ( _23_ A ) ( _22_ X ) + USE SIGNAL
+      + ROUTED met2 ( 25530 42670 ) ( * 44710 )
+      NEW li1 ( 25530 42670 ) L1M1_PR_MR
+      NEW met1 ( 25530 42670 ) M1M2_PR
+      NEW li1 ( 25530 44710 ) L1M1_PR_MR
+      NEW met1 ( 25530 44710 ) M1M2_PR ;
+    - _07_ ( _25_ A ) ( _24_ X ) + USE SIGNAL
+      + ROUTED met2 ( 19550 39270 ) ( * 41990 )
+      NEW met1 ( 17710 41990 ) ( 19550 * )
+      NEW li1 ( 19550 39270 ) L1M1_PR_MR
+      NEW met1 ( 19550 39270 ) M1M2_PR
+      NEW met1 ( 19550 41990 ) M1M2_PR
+      NEW li1 ( 17710 41990 ) L1M1_PR_MR ;
+    - _08_ ( _27_ A ) ( _26_ X ) + USE SIGNAL
+      + ROUTED met1 ( 13110 39270 ) ( 13570 * )
+      NEW li1 ( 13570 39270 ) L1M1_PR_MR
+      NEW li1 ( 13110 39270 ) L1M1_PR_MR ;
+    - _09_ ( _15_ A ) ( _14_ X ) + USE SIGNAL
+      + ROUTED met1 ( 38870 20910 ) ( 40250 * )
+      NEW met2 ( 40250 20910 ) ( * 22950 )
+      NEW li1 ( 38870 20910 ) L1M1_PR_MR
+      NEW met1 ( 40250 20910 ) M1M2_PR
+      NEW li1 ( 40250 22950 ) L1M1_PR_MR
+      NEW met1 ( 40250 22950 ) M1M2_PR ;
+    - _10_ ( _17_ A ) ( _16_ X ) + USE SIGNAL
+      + ROUTED met2 ( 36110 17850 ) ( * 20570 )
+      NEW met1 ( 36110 20570 ) ( 37490 * )
+      NEW li1 ( 36110 17850 ) L1M1_PR_MR
+      NEW met1 ( 36110 17850 ) M1M2_PR
+      NEW met1 ( 36110 20570 ) M1M2_PR
+      NEW li1 ( 37490 20570 ) L1M1_PR_MR ;
+    - _11_ ( _19_ A ) ( _18_ X ) + USE SIGNAL
+      + ROUTED met2 ( 37030 36890 ) ( * 41990 )
+      NEW li1 ( 37030 36890 ) L1M1_PR_MR
+      NEW met1 ( 37030 36890 ) M1M2_PR
+      NEW li1 ( 37030 41990 ) L1M1_PR_MR
+      NEW met1 ( 37030 41990 ) M1M2_PR ;
+    - clk ( PIN clk ) ( clkbuf_0_clk A ) + USE CLOCK + NONDEFAULTRULE CTS_NDR_0
+      + ROUTED met1 ( 690 33490 ) ( 20700 * )
+      NEW met1 TAPER ( 20700 33490 ) ( 21390 * )
+      NEW met2 ( 21390 32130 ) ( * 33490 )
+      NEW met1 TAPER ( 21390 32130 ) ( 22310 * )
+      NEW met1 TAPER ( 22310 31790 ) ( * 32130 )
+      NEW met3 ( 300 35700 0 ) ( 690 * )
+      NEW met2 ( 690 33490 ) ( * 35700 )
+      NEW met1 ( 690 33490 ) M1M2_PR
+      NEW met1 TAPER ( 21390 33490 ) M1M2_PR
+      NEW met1 TAPER ( 21390 32130 ) M1M2_PR
+      NEW li1 TAPER ( 22310 31790 ) L1M1_PR_MR
+      NEW met2 ( 690 35700 ) M2M3_PR ;
+    - clknet_0_clk ( clkbuf_1_1__f_clk A ) ( clkbuf_1_0__f_clk A ) ( clkbuf_0_clk X ) + USE CLOCK + NONDEFAULTRULE CTS_NDR_0
+      + ROUTED met1 TAPER ( 21850 30770 ) ( 23565 * )
+      NEW met1 ( 23565 30770 ) ( 27140 * )
+      NEW met1 TAPER ( 27140 30770 ) ( 28750 * )
+      NEW met1 TAPER ( 21850 30770 ) ( * 31450 )
+      NEW met2 ( 32890 28390 ) ( * 31110 )
+      NEW met1 TAPER ( 31050 31110 ) ( 32660 * )
+      NEW met1 ( 32660 31110 ) ( 32890 * )
+      NEW li1 TAPER ( 28750 30770 ) L1M1_PR_MR
+      NEW li1 TAPER ( 21850 31450 ) L1M1_PR_MR
+      NEW li1 TAPER ( 32890 28390 ) L1M1_PR_MR
+      NEW met1 TAPER ( 32890 28390 ) M1M2_PR
+      NEW met1 ( 32890 31110 ) M1M2_PR
+      NEW li1 TAPER ( 31050 31110 ) L1M1_PR_MR ;
+    - clknet_1_0__leaf_clk ( _28_ CLK ) ( _29_ CLK ) ( _30_ CLK ) ( _35_ CLK ) ( clkbuf_1_0__f_clk X ) + USE CLOCK
+      + ROUTED met1 ( 15410 30430 ) ( 17250 * )
+      NEW met2 ( 17250 26010 ) ( * 30430 )
+      NEW met2 ( 16330 36890 ) ( * 39610 )
+      NEW met1 ( 16330 39610 ) ( 24610 * )
+      NEW met1 ( 15870 36890 ) ( 16330 * )
+      NEW met2 ( 16330 30430 ) ( * 36890 )
+      NEW li1 ( 15410 30430 ) L1M1_PR_MR
+      NEW met1 ( 17250 30430 ) M1M2_PR
+      NEW li1 ( 17250 26010 ) L1M1_PR_MR
+      NEW met1 ( 17250 26010 ) M1M2_PR
+      NEW met1 ( 16330 30430 ) M1M2_PR
+      NEW li1 ( 16330 36890 ) L1M1_PR_MR
+      NEW met1 ( 16330 36890 ) M1M2_PR
+      NEW met1 ( 16330 39610 ) M1M2_PR
+      NEW li1 ( 24610 39610 ) L1M1_PR_MR
+      NEW li1 ( 15870 36890 ) L1M1_PR_MR ;
+    - clknet_1_1__leaf_clk ( _31_ CLK ) ( _32_ CLK ) ( _33_ CLK ) ( _34_ CLK ) ( clkbuf_1_1__f_clk X ) + USE CLOCK
+      + ROUTED met2 ( 39330 23290 ) ( * 27710 )
+      NEW met2 ( 35190 23290 ) ( * 25670 )
+      NEW met2 ( 35190 25670 ) ( * 31110 )
+      NEW met1 ( 30130 23290 ) ( 39330 * )
+      NEW li1 ( 30130 23290 ) L1M1_PR_MR
+      NEW li1 ( 39330 23290 ) L1M1_PR_MR
+      NEW met1 ( 39330 23290 ) M1M2_PR
+      NEW li1 ( 39330 27710 ) L1M1_PR_MR
+      NEW met1 ( 39330 27710 ) M1M2_PR
+      NEW li1 ( 35190 25670 ) L1M1_PR_MR
+      NEW met1 ( 35190 25670 ) M1M2_PR
+      NEW met1 ( 35190 23290 ) M1M2_PR
+      NEW li1 ( 35190 31110 ) L1M1_PR_MR
+      NEW met1 ( 35190 31110 ) M1M2_PR ;
+    - load_i ( PIN load_i ) ( input1 A ) + USE SIGNAL
+      + ROUTED met2 ( 31510 47770 ) ( * 59860 0 )
+      NEW met1 ( 31050 47770 ) ( 31510 * )
+      NEW met1 ( 31510 47770 ) M1M2_PR
+      NEW li1 ( 31050 47770 ) L1M1_PR_MR ;
+    - net1 ( input1 X ) ( _26_ A ) ( _24_ S ) ( _22_ S ) ( _18_ S ) + USE SIGNAL
+      + ROUTED met2 ( 15410 39610 ) ( * 42330 )
+      NEW met1 ( 11270 39610 ) ( 15410 * )
+      NEW met1 ( 23230 42330 ) ( * 42670 )
+      NEW met1 ( 15410 42670 ) ( 23230 * )
+      NEW met1 ( 15410 42330 ) ( * 42670 )
+      NEW met1 ( 20470 47090 ) ( 30130 * )
+      NEW met2 ( 20470 42670 ) ( * 47090 )
+      NEW met1 ( 33350 42330 ) ( * 42670 )
+      NEW met1 ( 23230 42330 ) ( 33350 * )
+      NEW met1 ( 33350 42670 ) ( 34500 * )
+      NEW li1 ( 15410 42330 ) L1M1_PR_MR
+      NEW met1 ( 15410 42330 ) M1M2_PR
+      NEW met1 ( 15410 39610 ) M1M2_PR
+      NEW li1 ( 11270 39610 ) L1M1_PR_MR
+      NEW li1 ( 23230 42330 ) L1M1_PR_MR
+      NEW li1 ( 30130 47090 ) L1M1_PR_MR
+      NEW met1 ( 20470 47090 ) M1M2_PR
+      NEW met1 ( 20470 42670 ) M1M2_PR
+      NEW li1 ( 34500 42670 ) L1M1_PR_MR ;
+    - net10 ( output10 A ) ( _38_ X ) + USE SIGNAL
+      + ROUTED met2 ( 35650 12070 ) ( * 16830 )
+      NEW met1 ( 35190 16830 ) ( 35650 * )
+      NEW li1 ( 35650 12070 ) L1M1_PR_MR
+      NEW met1 ( 35650 12070 ) M1M2_PR
+      NEW met1 ( 35650 16830 ) M1M2_PR
+      NEW li1 ( 35190 16830 ) L1M1_PR_MR ;
+    - net11 ( output11 A ) ( _39_ X ) + USE SIGNAL
+      + ROUTED met2 ( 45770 23970 ) ( * 26010 )
+      NEW met1 ( 45770 26010 ) ( 49450 * )
+      NEW li1 ( 45770 23970 ) L1M1_PR_MR
+      NEW met1 ( 45770 23970 ) M1M2_PR
+      NEW met1 ( 45770 26010 ) M1M2_PR
+      NEW li1 ( 49450 26010 ) L1M1_PR_MR ;
+    - net12 ( output12 A ) ( _31_ Q ) ( _14_ A1 ) + USE SIGNAL
+      + ROUTED met1 ( 42550 30430 ) ( 43930 * )
+      NEW met2 ( 42550 20910 ) ( * 30430 )
+      NEW met1 ( 42090 20910 ) ( 42550 * )
+      NEW met1 ( 42090 20570 ) ( * 20910 )
+      NEW met1 ( 51290 25670 ) ( * 26010 )
+      NEW met1 ( 42550 25670 ) ( 51290 * )
+      NEW li1 ( 43930 30430 ) L1M1_PR_MR
+      NEW met1 ( 42550 30430 ) M1M2_PR
+      NEW met1 ( 42550 20910 ) M1M2_PR
+      NEW li1 ( 42090 20570 ) L1M1_PR_MR
+      NEW li1 ( 51290 26010 ) L1M1_PR_MR
+      NEW met1 ( 42550 25670 ) M1M2_PR ;
+    - net13 ( _18_ A0 ) ( hold13 X ) + USE SIGNAL
+      + ROUTED met2 ( 33350 41990 ) ( * 44030 )
+      NEW met1 ( 33350 44030 ) ( 33810 * )
+      NEW li1 ( 33350 41990 ) L1M1_PR_MR
+      NEW met1 ( 33350 41990 ) M1M2_PR
+      NEW met1 ( 33350 44030 ) M1M2_PR
+      NEW li1 ( 33810 44030 ) L1M1_PR_MR ;
+    - net14 ( _22_ A0 ) ( hold14 X ) + USE SIGNAL
+      + ROUTED met1 ( 21850 41990 ) ( 25990 * )
+      NEW li1 ( 21850 41990 ) L1M1_PR_MR
+      NEW li1 ( 25990 41990 ) L1M1_PR_MR ;
+    - net15 ( _24_ A0 ) ( hold15 X ) + USE SIGNAL
+      + ROUTED met1 ( 12190 41990 ) ( 14030 * )
+      NEW li1 ( 14030 41990 ) L1M1_PR_MR
+      NEW li1 ( 12190 41990 ) L1M1_PR_MR ;
+    - net2 ( input2 X ) ( _18_ A1 ) + USE SIGNAL
+      + ROUTED met2 ( 33810 42330 ) ( * 46750 )
+      NEW li1 ( 33810 42330 ) L1M1_PR_MR
+      NEW met1 ( 33810 42330 ) M1M2_PR
+      NEW li1 ( 33810 46750 ) L1M1_PR_MR
+      NEW met1 ( 33810 46750 ) M1M2_PR ;
+    - net3 ( input3 X ) ( _22_ A1 ) + USE SIGNAL
+      + ROUTED met2 ( 22310 42330 ) ( * 46750 )
+      NEW met1 ( 22310 46750 ) ( 27370 * )
+      NEW li1 ( 22310 42330 ) L1M1_PR_MR
+      NEW met1 ( 22310 42330 ) M1M2_PR
+      NEW met1 ( 22310 46750 ) M1M2_PR
+      NEW li1 ( 27370 46750 ) L1M1_PR_MR ;
+    - net4 ( input4 X ) ( _24_ A1 ) + USE SIGNAL
+      + ROUTED met1 ( 9890 40290 ) ( 14490 * )
+      NEW met2 ( 14490 40290 ) ( * 42330 )
+      NEW li1 ( 9890 40290 ) L1M1_PR_MR
+      NEW met1 ( 14490 40290 ) M1M2_PR
+      NEW li1 ( 14490 42330 ) L1M1_PR_MR
+      NEW met1 ( 14490 42330 ) M1M2_PR ;
+    - net5 ( input5 X ) ( _26_ B ) + USE SIGNAL
+      + ROUTED met1 ( 10810 39270 ) ( 12190 * )
+      NEW met1 ( 10810 39270 ) ( * 39950 )
+      NEW met1 ( 8050 39950 ) ( 10810 * )
+      NEW li1 ( 12190 39270 ) L1M1_PR_MR
+      NEW li1 ( 8050 39950 ) L1M1_PR_MR ;
+    - net6 ( input6 X ) ( _35_ RESET_B ) ( _34_ RESET_B ) ( _33_ RESET_B ) ( _32_ RESET_B ) ( _31_ RESET_B ) ( _30_ RESET_B )
+      ( _29_ RESET_B ) ( _28_ RESET_B ) + USE SIGNAL
+      + ROUTED met2 ( 34270 22610 ) ( * 26350 )
+      NEW met1 ( 26450 22610 0 ) ( 31970 * 0 )
+      NEW met1 ( 24610 26350 0 ) ( 34270 * )
+      NEW met1 ( 12190 37230 0 ) ( 20010 * 0 )
+      NEW met1 ( 27830 38930 ) ( 28290 * 0 )
+      NEW met1 ( 27830 38590 ) ( * 38930 )
+      NEW met2 ( 27830 37230 ) ( * 38590 )
+      NEW met1 ( 23690 37230 0 ) ( 27830 * )
+      NEW met2 ( 27830 26350 ) ( * 37230 )
+      NEW met1 ( 42550 26350 0 ) ( 46230 * )
+      NEW met2 ( 46230 23970 ) ( * 26350 )
+      NEW met1 ( 46230 23970 ) ( 51750 * )
+      NEW met2 ( 42090 26010 ) ( * 31450 )
+      NEW met1 ( 34270 26350 ) ( 38870 * 0 )
+      NEW met1 ( 34270 26350 ) M1M2_PR
+      NEW met1 ( 34270 22610 ) M1M2_PR
+      NEW met1 ( 27830 26350 ) M1M2_PR
+      NEW met1 ( 27830 38590 ) M1M2_PR
+      NEW met1 ( 27830 37230 ) M1M2_PR
+      NEW met1 ( 46230 26350 ) M1M2_PR
+      NEW met1 ( 46230 23970 ) M1M2_PR
+      NEW li1 ( 51750 23970 ) L1M1_PR_MR
+      NEW met1 ( 42090 31450 ) M1M2_PR
+      NEW met1 ( 42090 26010 ) M1M2_PR ;
+    - net7 ( input7 X ) ( _20_ S ) ( _16_ S ) ( _14_ S ) ( _12_ S ) + USE SIGNAL
+      + ROUTED met1 ( 28290 17170 ) ( * 17510 )
+      NEW met2 ( 23230 15130 ) ( * 17170 )
+      NEW met1 ( 23230 17170 ) ( 28290 * )
+      NEW met1 ( 22770 13090 ) ( 23230 * )
+      NEW met2 ( 23230 13090 ) ( * 15130 )
+      NEW met2 ( 38410 17510 ) ( * 20570 )
+      NEW met1 ( 38410 20570 ) ( 41170 * )
+      NEW met1 ( 38410 17170 ) ( * 17510 )
+      NEW met1 ( 28290 17170 ) ( 38410 * )
+      NEW li1 ( 28290 17510 ) L1M1_PR_MR
+      NEW li1 ( 23230 15130 ) L1M1_PR_MR
+      NEW met1 ( 23230 15130 ) M1M2_PR
+      NEW met1 ( 23230 17170 ) M1M2_PR
+      NEW li1 ( 22770 13090 ) L1M1_PR_MR
+      NEW met1 ( 23230 13090 ) M1M2_PR
+      NEW li1 ( 38410 17510 ) L1M1_PR_MR
+      NEW met1 ( 38410 17510 ) M1M2_PR
+      NEW met1 ( 38410 20570 ) M1M2_PR
+      NEW li1 ( 41170 20570 ) L1M1_PR_MR ;
+    - net8 ( output8 A ) ( _36_ X ) + USE SIGNAL
+      + ROUTED met1 ( 21390 12070 ) ( * 12410 )
+      NEW met1 ( 21390 12410 ) ( 22770 * )
+      NEW met2 ( 22770 12410 ) ( * 16830 )
+      NEW li1 ( 21390 12070 ) L1M1_PR_MR
+      NEW met1 ( 22770 12410 ) M1M2_PR
+      NEW li1 ( 22770 16830 ) L1M1_PR_MR
+      NEW met1 ( 22770 16830 ) M1M2_PR ;
+    - net9 ( output9 A ) ( _37_ X ) + USE SIGNAL
+      + ROUTED met1 ( 24150 12070 ) ( 25070 * )
+      NEW met2 ( 24150 12070 ) ( * 16830 )
+      NEW met1 ( 24150 16830 ) ( 25070 * )
+      NEW li1 ( 25070 12070 ) L1M1_PR_MR
+      NEW met1 ( 24150 12070 ) M1M2_PR
+      NEW met1 ( 24150 16830 ) M1M2_PR
+      NEW li1 ( 25070 16830 ) L1M1_PR_MR ;
+    - p_data_i[0] ( PIN p_data_i[0] ) ( input2 A ) + USE SIGNAL
+      + ROUTED met2 ( 32430 47770 ) ( * 59860 0 )
+      NEW met1 ( 32430 47770 ) ( 32890 * )
+      NEW met1 ( 32430 47770 ) M1M2_PR
+      NEW li1 ( 32890 47770 ) L1M1_PR_MR ;
+    - p_data_i[1] ( PIN p_data_i[1] ) ( input3 A ) + USE SIGNAL
+      + ROUTED met2 ( 25990 47770 ) ( * 59860 0 )
+      NEW met1 ( 25990 47770 ) ( 26450 * )
+      NEW met1 ( 25990 47770 ) M1M2_PR
+      NEW li1 ( 26450 47770 ) L1M1_PR_MR ;
+    - p_data_i[2] ( PIN p_data_i[2] ) ( input4 A ) + USE SIGNAL
+      + ROUTED met3 ( 300 37060 0 ) ( 690 * )
+      NEW met2 ( 690 37060 ) ( * 38930 )
+      NEW met1 ( 690 38930 ) ( 8970 * )
+      NEW met1 ( 8970 38930 ) ( * 39270 )
+      NEW met2 ( 690 37060 ) M2M3_PR
+      NEW met1 ( 690 38930 ) M1M2_PR
+      NEW li1 ( 8970 39270 ) L1M1_PR_MR ;
+    - p_data_i[3] ( PIN p_data_i[3] ) ( input5 A ) + USE SIGNAL
+      + ROUTED met3 ( 300 38420 0 ) ( 1150 * )
+      NEW met2 ( 1150 38420 ) ( * 39270 )
+      NEW met1 ( 1150 39270 ) ( 7130 * )
+      NEW met2 ( 1150 38420 ) M2M3_PR
+      NEW met1 ( 1150 39270 ) M1M2_PR
+      NEW li1 ( 7130 39270 ) L1M1_PR_MR ;
+    - p_data_o[0] ( PIN p_data_o[0] ) ( output8 X ) + USE SIGNAL
+      + ROUTED met2 ( 22310 140 0 ) ( * 11390 )
+      NEW met1 ( 20470 11390 ) ( 22310 * )
+      NEW met1 ( 22310 11390 ) M1M2_PR
+      NEW li1 ( 20470 11390 ) L1M1_PR_MR ;
+    - p_data_o[1] ( PIN p_data_o[1] ) ( output9 X ) + USE SIGNAL
+      + ROUTED met2 ( 23230 140 0 ) ( * 11390 )
+      NEW met1 ( 23230 11390 ) ( 24150 * )
+      NEW met1 ( 23230 11390 ) M1M2_PR
+      NEW li1 ( 24150 11390 ) L1M1_PR_MR ;
+    - p_data_o[2] ( PIN p_data_o[2] ) ( output10 X ) + USE SIGNAL
+      + ROUTED met2 ( 35190 140 0 ) ( * 11390 )
+      NEW met1 ( 35190 11390 ) ( 36570 * )
+      NEW met1 ( 35190 11390 ) M1M2_PR
+      NEW li1 ( 36570 11390 ) L1M1_PR_MR ;
+    - p_data_o[3] ( PIN p_data_o[3] ) ( output11 X ) + USE SIGNAL
+      + ROUTED met3 ( 50370 23460 ) ( 59700 * 0 )
+      NEW met2 ( 50370 23460 ) ( * 24990 )
+      NEW met2 ( 50370 23460 ) M2M3_PR
+      NEW li1 ( 50370 24990 ) L1M1_PR_MR
+      NEW met1 ( 50370 24990 ) M1M2_PR ;
+    - rst_n ( PIN rst_n ) ( input6 A ) + USE SIGNAL
+      + ROUTED met3 ( 52670 22100 ) ( 59700 * 0 )
+      NEW met2 ( 52670 22100 ) ( * 22950 )
+      NEW met2 ( 52670 22100 ) M2M3_PR
+      NEW li1 ( 52670 22950 ) L1M1_PR_MR
+      NEW met1 ( 52670 22950 ) M1M2_PR ;
+    - s_data_o ( PIN s_data_o ) ( output12 X ) + USE SIGNAL
+      + ROUTED met3 ( 52210 24820 ) ( 59700 * 0 )
+      NEW met2 ( 52210 24820 ) ( * 24990 )
+      NEW met2 ( 52210 24820 ) M2M3_PR
+      NEW li1 ( 52210 24990 ) L1M1_PR_MR
+      NEW met1 ( 52210 24990 ) M1M2_PR ;
+    - shift_en_i ( PIN shift_en_i ) ( input7 A ) + USE SIGNAL
+      + ROUTED met2 ( 21390 140 0 ) ( * 12070 )
+      NEW met2 ( 21390 12070 ) ( 21850 * )
+      NEW li1 ( 21850 12070 ) L1M1_PR_MR
+      NEW met1 ( 21850 12070 ) M1M2_PR ;
+    - u_piso_core.u_slice_0.d_w ( _31_ D ) ( _19_ X ) + USE SIGNAL
+      + ROUTED met1 ( 35650 36550 ) ( 36570 * )
+      NEW met2 ( 36570 31790 ) ( * 36550 )
+      NEW li1 ( 36570 31790 ) L1M1_PR_MR
+      NEW met1 ( 36570 31790 ) M1M2_PR
+      NEW met1 ( 36570 36550 ) M1M2_PR
+      NEW li1 ( 35650 36550 ) L1M1_PR_MR ;
+    - u_piso_core.u_slice_0.in0_i ( hold13 A ) ( _30_ Q ) + USE SIGNAL
+      + ROUTED met2 ( 36570 40290 ) ( * 44710 )
+      NEW met1 ( 33350 40290 ) ( 36570 * )
+      NEW li1 ( 33350 40290 ) L1M1_PR_MR
+      NEW met1 ( 36570 40290 ) M1M2_PR
+      NEW li1 ( 36570 44710 ) L1M1_PR_MR
+      NEW met1 ( 36570 44710 ) M1M2_PR ;
+    - u_piso_core.u_slice_1.d_w ( _30_ D ) ( _23_ X ) + USE SIGNAL
+      + ROUTED met1 ( 25990 38930 ) ( 27370 * )
+      NEW met2 ( 27370 38930 ) ( * 44370 )
+      NEW li1 ( 25990 38930 ) L1M1_PR_MR
+      NEW met1 ( 27370 38930 ) M1M2_PR
+      NEW li1 ( 27370 44370 ) L1M1_PR_MR
+      NEW met1 ( 27370 44370 ) M1M2_PR ;
+    - u_piso_core.u_slice_1.in0_i ( hold14 A ) ( _29_ Q ) + USE SIGNAL
+      + ROUTED met1 ( 25070 37570 ) ( 30130 * )
+      NEW met2 ( 30130 37570 ) ( * 41990 )
+      NEW met1 ( 29210 41990 ) ( 30130 * )
+      NEW li1 ( 25070 37570 ) L1M1_PR_MR
+      NEW met1 ( 30130 37570 ) M1M2_PR
+      NEW met1 ( 30130 41990 ) M1M2_PR
+      NEW li1 ( 29210 41990 ) L1M1_PR_MR ;
+    - u_piso_core.u_slice_2.d_w ( _29_ D ) ( _25_ X ) + USE SIGNAL
+      + ROUTED met2 ( 21390 36550 ) ( * 38930 )
+      NEW met1 ( 17710 36550 ) ( 21390 * )
+      NEW li1 ( 21390 38930 ) L1M1_PR_MR
+      NEW met1 ( 21390 38930 ) M1M2_PR
+      NEW met1 ( 21390 36550 ) M1M2_PR
+      NEW li1 ( 17710 36550 ) L1M1_PR_MR ;
+    - u_piso_core.u_slice_2.in0_i ( hold15 A ) ( _28_ Q ) + USE SIGNAL
+      + ROUTED met2 ( 7130 37570 ) ( * 41990 )
+      NEW met1 ( 7130 41990 ) ( 8970 * )
+      NEW li1 ( 7130 37570 ) L1M1_PR_MR
+      NEW met1 ( 7130 37570 ) M1M2_PR
+      NEW met1 ( 7130 41990 ) M1M2_PR
+      NEW li1 ( 8970 41990 ) L1M1_PR_MR ;
+    - u_piso_core.u_slice_3.d_w ( _28_ D ) ( _27_ X ) + USE SIGNAL
+      + ROUTED met2 ( 14490 36550 ) ( 14950 * )
+      NEW met2 ( 14950 36550 ) ( * 38590 )
+      NEW met1 ( 14490 38590 ) ( 14950 * )
+      NEW li1 ( 14490 36550 ) L1M1_PR_MR
+      NEW met1 ( 14490 36550 ) M1M2_PR
+      NEW met1 ( 14950 38590 ) M1M2_PR
+      NEW li1 ( 14490 38590 ) L1M1_PR_MR ;
+    - u_sipo_core.u_slice_0.in0_i ( _36_ A ) ( _35_ Q ) ( _20_ A0 ) + USE SIGNAL
+      + ROUTED met2 ( 23690 17510 ) ( * 24990 )
+      NEW met1 ( 23690 24990 ) ( 25990 * )
+      NEW met1 ( 23690 14790 ) ( 24610 * )
+      NEW met2 ( 23690 14790 ) ( * 17510 )
+      NEW li1 ( 23690 17510 ) L1M1_PR_MR
+      NEW met1 ( 23690 17510 ) M1M2_PR
+      NEW met1 ( 23690 24990 ) M1M2_PR
+      NEW li1 ( 25990 24990 ) L1M1_PR_MR
+      NEW li1 ( 24610 14790 ) L1M1_PR_MR
+      NEW met1 ( 23690 14790 ) M1M2_PR ;
+    - u_sipo_core.u_slice_0.in1_i ( _37_ A ) ( _34_ Q ) ( _20_ A1 ) ( _12_ A0 ) + USE SIGNAL
+      + ROUTED met2 ( 24150 17510 ) ( * 22270 )
+      NEW met1 ( 21390 22270 ) ( 24150 * )
+      NEW met1 ( 24150 15130 ) ( * 15470 )
+      NEW met1 ( 24150 15470 ) ( 24610 * )
+      NEW met2 ( 24610 15470 ) ( * 17340 )
+      NEW met2 ( 24150 17340 ) ( 24610 * )
+      NEW met2 ( 24150 17340 ) ( * 17510 )
+      NEW met1 ( 27830 17850 ) ( 29670 * )
+      NEW met1 ( 27830 17510 ) ( * 17850 )
+      NEW met1 ( 24150 17510 ) ( 27830 * )
+      NEW li1 ( 24150 17510 ) L1M1_PR_MR
+      NEW met1 ( 24150 17510 ) M1M2_PR
+      NEW met1 ( 24150 22270 ) M1M2_PR
+      NEW li1 ( 21390 22270 ) L1M1_PR_MR
+      NEW li1 ( 24150 15130 ) L1M1_PR_MR
+      NEW met1 ( 24610 15470 ) M1M2_PR
+      NEW li1 ( 29670 17850 ) L1M1_PR_MR ;
+    - u_sipo_core.u_slice_1.in1_i ( _38_ A ) ( _33_ Q ) ( _16_ A0 ) ( _12_ A1 ) + USE SIGNAL
+      + ROUTED met1 ( 29210 17510 ) ( 30590 * )
+      NEW met2 ( 30590 17510 ) ( * 22270 )
+      NEW met1 ( 30590 17510 ) ( 34270 * )
+      NEW met1 ( 36570 17510 ) ( * 17850 )
+      NEW met1 ( 36570 17850 ) ( 39790 * )
+      NEW met1 ( 34270 17510 ) ( 36570 * )
+      NEW li1 ( 29210 17510 ) L1M1_PR_MR
+      NEW met1 ( 30590 17510 ) M1M2_PR
+      NEW li1 ( 30590 22270 ) L1M1_PR_MR
+      NEW met1 ( 30590 22270 ) M1M2_PR
+      NEW li1 ( 34270 17510 ) L1M1_PR_MR
+      NEW li1 ( 39790 17850 ) L1M1_PR_MR ;
+    - u_sipo_core.u_slice_2.in1_i ( _39_ A ) ( _32_ Q ) ( _16_ A1 ) ( _14_ A0 ) + USE SIGNAL
+      + ROUTED met2 ( 42550 17510 ) ( * 20230 )
+      NEW met1 ( 39330 17510 ) ( 42550 * )
+      NEW met2 ( 44850 20230 ) ( * 22950 )
+      NEW met1 ( 42550 20230 ) ( 44850 * )
+      NEW met1 ( 43930 24990 ) ( 44850 * )
+      NEW met2 ( 44850 22950 ) ( * 24990 )
+      NEW li1 ( 42550 20230 ) L1M1_PR_MR
+      NEW met1 ( 42550 20230 ) M1M2_PR
+      NEW met1 ( 42550 17510 ) M1M2_PR
+      NEW li1 ( 39330 17510 ) L1M1_PR_MR
+      NEW li1 ( 44850 22950 ) L1M1_PR_MR
+      NEW met1 ( 44850 22950 ) M1M2_PR
+      NEW met1 ( 44850 20230 ) M1M2_PR
+      NEW li1 ( 43930 24990 ) L1M1_PR_MR
+      NEW met1 ( 44850 24990 ) M1M2_PR ;
+END NETS
+END DESIGN
