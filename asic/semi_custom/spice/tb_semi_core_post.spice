@@ -1,0 +1,66 @@
+* Post-layout ngspice verification for Semi-Custom loopback_core_4bit (SkyWater 130nm)
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "../results/loopback_core_4bit/loopback_core_4bit.pex.spice"
+
+.option klu
+.temp 25
+
+* Supplies
+VVDD vdd 0 DC 1.8
+VVSS vss 0 DC 0.0
+
+* 100 MHz clock (10 ns period, 100 ps rise/fall; posedges at 5n, 15n, 25n, ...)
+VCLK clk 0 PULSE(0 1.8 5n 100p 100p 4.9n 10n)
+VRST rst_n 0 PWL(0 0  11.9n 0  12.0n 1.8)
+
+* Frame 1 (t=20n..30n load 4'b1011, t=30n..70n shift 4 bits)
+* Hold gap (t=70n..80n shift_en=0 while loading Frame 2 4'b0101 into PISO at t=75n)
+* Frame 2 (t=80n..120n shift 4 bits -> settles to 4'b0101 after t=115n)
+VLOAD  load_i     0 PWL(0 0  19.9n 0  20.0n 1.8  29.9n 1.8  30.0n 0  69.9n 0  70.0n 1.8  79.9n 1.8  80.0n 0)
+VSHEN  shift_en_i 0 PWL(0 0  29.9n 0  30.0n 1.8  69.9n 1.8  70.0n 0  79.9n 0  80.0n 1.8  119.9n 1.8  120.0n 0)
+
+VD3 p_in3 0 PWL(0 0  19.9n 0  20.0n 1.8  29.9n 1.8  30.0n 0)
+VD2 p_in2 0 PWL(0 0  69.9n 0  70.0n 1.8  79.9n 1.8  80.0n 0)
+VD1 p_in1 0 PWL(0 0  19.9n 0  20.0n 1.8  29.9n 1.8  30.0n 0)
+VD0 p_in0 0 PWL(0 0  19.9n 0  20.0n 1.8  29.9n 1.8  30.0n 0  69.9n 0  70.0n 1.8  79.9n 1.8  80.0n 0)
+
+* Instantiate DUT with standardized 15-pin order:
+* clk rst_n load_i shift_en_i p_data_i[3..0] s_data_o p_data_o[3..0] VPWR VGND
+Xdut clk rst_n load_i shift_en_i p_in3 p_in2 p_in1 p_in0 s_out p_out3 p_out2 p_out1 p_out0 vdd vss loopback_core_4bit
+
+* 10 fF output loads
+Cs_out s_out  0 10f
+Cp3    p_out3 0 10f
+Cp2    p_out2 0 10f
+Cp1    p_out1 0 10f
+Cp0    p_out0 0 10f
+
+.control
+tran 20p 125n
+
+meas tran f1_b3 FIND v(p_out3) AT=78n
+meas tran f1_b2 FIND v(p_out2) AT=78n
+meas tran f1_b1 FIND v(p_out1) AT=78n
+meas tran f1_b0 FIND v(p_out0) AT=78n
+
+meas tran f2_b3 FIND v(p_out3) AT=122n
+meas tran f2_b2 FIND v(p_out2) AT=122n
+meas tran f2_b1 FIND v(p_out1) AT=122n
+meas tran f2_b0 FIND v(p_out0) AT=122n
+
+meas tran t_clk2q TRIG v(clk) VAL=0.9 RISE=3 TARG v(s_out) VAL=0.9 RISE=1
+meas tran idd_avg AVG i(VVDD) FROM=20n TO=120n
+
+let p_dyn_uw = -idd_avg * 1.8 * 1e6
+print f1_b3 f1_b2 f1_b1 f1_b0 f2_b3 f2_b2 f2_b1 f2_b0 t_clk2q p_dyn_uw
+
+if (f1_b3 > 1.7 & f1_b2 < 0.1 & f1_b1 > 1.7 & f1_b0 > 1.7 & f2_b3 < 0.1 & f2_b2 > 1.7 & f2_b1 < 0.1 & f2_b0 > 1.7)
+  echo "SEMI_POST_SPICE: PASS"
+else
+  echo "SEMI_POST_SPICE: FAIL"
+  quit 1
+end
+quit 0
+.endc
+
+.end

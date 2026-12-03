@@ -98,7 +98,7 @@ pex-semi-core: vm-sync
 	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'cd asic/semi_custom/results/loopback_core_4bit && magic -dnull -noconsole -rcfile \$$PDK_ROOT/sky130A/libs.tech/magic/sky130A.magicrc ../../scripts/extract_pex_magic.tcl'"
 
 sim-semi-spice: vm-sync
-	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'cd asic/semi_custom/spice && ngspice -b tb_semi_core_post.spice -o ../../semi_custom/results/loopback_core_4bit/semi_post_sim.log && grep -q \"SEMI_POST_SPICE: PASS\" ../results/loopback_core_4bit/semi_post_sim.log && tail -n 20 ../results/loopback_core_4bit/semi_post_sim.log'"
+	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'cd asic/semi_custom/spice && ngspice -b tb_semi_core_post.spice -o ../results/loopback_core_4bit/semi_post_sim.log && grep -q \"SEMI_POST_SPICE: PASS\" ../results/loopback_core_4bit/semi_post_sim.log && tail -n 22 ../results/loopback_core_4bit/semi_post_sim.log'"
 
 semi-top: vm-sync
 	@$(RUN_ON_VM) "docker run --rm -u \$$(id -u):\$$(id -g) -e PDK=$(PDK) -e PDK_ROOT=$(PDK_ROOT) -v '$(VM_WORK_DIR):/foss/designs/vlsi-1' -w /foss/designs/vlsi-1 $(IIC_IMAGE) --skip bash -lc 'bash asic/semi_custom/scripts/run_librelane.sh converter_top'"
